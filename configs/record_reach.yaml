@@ -1,0 +1,42 @@
+resume: true          # batch 1: false; batch 2..n: --resume=true a parancssorból
+display_data: false    # rerun nem megy konténerben
+play_sounds: true
+
+robot:
+  type: so101_follower
+  id: xlerobot_left
+  port: /dev/ttyACM0
+  disable_torque_on_disconnect: true
+  use_degrees: false
+  cameras:
+    wrist:
+      type: opencv
+      index_or_path: /dev/video2
+      width: 640
+      height: 480
+      fps: 30
+    head:
+      type: opencv
+      index_or_path: /dev/video0
+      width: 640
+      height: 480
+      fps: 30
+
+teleop:
+  type: so101_leader
+  id: xlerobot_leader
+  port: /dev/ttyACM1
+  use_degrees: false
+
+dataset:
+  repo_id: local/reach_grid
+  root: /data/shared/models/huggingface/lerobot/local/reach_grid
+  single_task: "Move the pen tip to the target point on the grid."
+  fps: 15
+  episode_time_s: 15
+  reset_time_s: 5
+  num_episodes: 5
+  video: true
+  push_to_hub: false
+  private: true
+  no_stamp: true

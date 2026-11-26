@@ -1,0 +1,27 @@
+strategy:
+  type: base
+robot:
+  type: so101_follower
+  id: xlerobot_left
+  port: /dev/ttyACM0
+  use_degrees: false
+  cameras:
+    head:
+      type: opencv
+      index_or_path: /dev/video2
+      width: 640
+      height: 480
+      fps: 30
+    wrist:
+      type: opencv
+      index_or_path: /dev/video0
+      width: 640
+      height: 480
+      fps: 30
+fps: 15
+duration: 30
+task: "Move the pen tip to the target point on the grid."
+display_data: false
+rename_map:
+  observation.images.head: observation.images.camera1
+  observation.images.wrist: observation.images.camera2

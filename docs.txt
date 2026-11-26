@@ -1,0 +1,1092 @@
+oot@491907250d4f:/data/projects/cad-prior-vla# CAD_COND_JSON=/data/projects/cad-prior-vla/configs/cad_cond.json \
+PYTHONPATH=/data/projects/cad-prior-vla/lerobot/src \
+lerobot-train \
+  --policy.path=lerobot/smolvla_base \
+  --policy.use_cad_control=true \
+  --dataset.repo_id=local/reach_grid \
+  --dataset.root=/data/shared/models/huggingface/lerobot/local/reach_grid \
+  --trackio.enable=false --policy.push_to_hub=false \
+  --output_dir=/data/shared/models/ckpt/reach_cond_v1 \
+  --batch_size=16 --steps=20000 \
+  --rename_map='{"observation.images.head":"observation.images.camera1","observation.images.wrist":"observation.images.camera2"}' \
+  --policy.empty_cameras=1
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO 2026-11-24 07:53:24 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 16,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/reach_grid',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': '/data/shared/models/huggingface/lerobot/local/reach_grid',
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 9,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'smolvla',
+ 'log_freq': 200,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0001,
+               'type': 'adamw',
+               'weight_decay': 1e-10},
+ 'output_dir': '/data/shared/models/ckpt/reach_cond_v1',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'cad_cond_dim': 2,
+            'cad_num_tokens': 1,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 1,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': True,
+            'input_features': {'observation.images.camera1': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera3': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [6],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': 'lerobot/smolvla_base',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'repo_id': None,
+            'resize_imgs_with_padding': [512, 512],
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': True,
+            'train_state_proj': True,
+            'type': 'smolvla',
+            'use_amp': False,
+            'use_cache': True,
+            'use_cad_control': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.head': 'observation.images.camera1',
+                'observation.images.wrist': 'observation.images.camera2'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 20000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 0.0001,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 20000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-11-24 07:53:24 ot_train.py:572 Logs will be saved locally.
+INFO 2026-11-24 07:53:24 ot_train.py:589 Creating dataset
+INFO 2026-11-24 07:53:24 ot_train.py:628 Creating policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|████████████████████████████████| 489/489 [00:00<00:00, 1011.90it/s]
+Reducing the number of VLM layers to 16 ...
+WARNING 2026-11-24 07:53:29 ies/utils.py:95 Missing key(s) when loading model: {'model.vlm_with_expert.lm_expert.layers.5.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.9.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.1.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.9.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.11.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.3.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.7.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.13.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.15.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.3.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.15.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.13.self_attn.control_v_proj.weight', 'model.cad_proj.bias', 'model.vlm_with_expert.lm_expert.layers.7.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.5.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.11.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.1.self_attn.control_k_proj.weight', 'model.cad_proj.weight'}
+INFO 2026-11-24 07:53:30 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-11-24 07:53:30 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
+INFO 2026-11-24 07:53:30 ot_train.py:784 Output dir: /data/shared/models/ckpt/reach_cond_v1
+INFO 2026-11-24 07:53:30 ot_train.py:791 cfg.steps=20000 (20K)
+INFO 2026-11-24 07:53:30 ot_train.py:792 dataset.num_frames=12551 (13K)
+INFO 2026-11-24 07:53:30 ot_train.py:793 dataset.num_episodes=105
+INFO 2026-11-24 07:53:30 ot_train.py:794 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-11-24 07:53:30 ot_train.py:799 num_learnable_params=104799072 (105M)
+INFO 2026-11-24 07:53:30 ot_train.py:800 num_total_params=454964256 (455M)
+Training:   0%|                                               | 0/20000 [00:00<?, ?step/s]INFO 2026-11-24 07:53:30 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 16
+Training:   1%|▎                                  | 200/20000 [02:14<3:26:31,  1.60step/s]INFO 2026-11-24 07:55:44 ot_train.py:894 step:200 smpl:3K ep:27 epch:0.25 loss:0.716 grdn:6.976 lr:1.5e-05 data_s:0.033 prep_s:0.006 updt_s:0.630 step_s:0.670 smp/s:24 mem_gb:6.01 losses_after_forward:0.687 losses_after_in_ep_bound:0.570 losses_after_rm_padding:0.570
+Training:   2%|▋                                  | 400/20000 [04:19<3:24:38,  1.60step/s]INFO 2026-11-24 07:57:49 ot_train.py:894 step:400 smpl:6K ep:54 epch:0.51 loss:0.482 grdn:5.190 lr:4.5e-05 data_s:0.002 prep_s:0.005 updt_s:0.617 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.505 losses_after_in_ep_bound:0.384 losses_after_rm_padding:0.384
+Training:   3%|█                                  | 600/20000 [06:24<3:22:01,  1.60step/s]INFO 2026-11-24 07:59:54 ot_train.py:894 step:600 smpl:10K ep:80 epch:0.76 loss:0.481 grdn:4.794 lr:7.5e-05 data_s:0.002 prep_s:0.005 updt_s:0.617 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.511 losses_after_in_ep_bound:0.380 losses_after_rm_padding:0.380
+Training:   4%|█▍                                 | 800/20000 [08:30<3:21:25,  1.59step/s]INFO 2026-11-24 08:02:00 ot_train.py:894 step:800 smpl:13K ep:107 epch:1.02 loss:0.465 grdn:4.179 lr:9.8e-05 data_s:0.003 prep_s:0.006 updt_s:0.620 step_s:0.630 smp/s:25 mem_gb:6.00 losses_after_forward:0.491 losses_after_in_ep_bound:0.370 losses_after_rm_padding:0.370
+Training:   5%|█▋                                | 1000/20000 [10:36<3:18:37,  1.59step/s]INFO 2026-11-24 08:04:06 ot_train.py:894 step:1K smpl:16K ep:134 epch:1.27 loss:0.442 grdn:4.091 lr:1.0e-04 data_s:0.002 prep_s:0.006 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.466 losses_after_in_ep_bound:0.353 losses_after_rm_padding:0.353
+Training:   6%|██                                | 1200/20000 [12:41<3:16:33,  1.59step/s]INFO 2026-11-24 08:06:11 ot_train.py:894 step:1K smpl:19K ep:161 epch:1.53 loss:0.399 grdn:3.452 lr:9.9e-05 data_s:0.002 prep_s:0.006 updt_s:0.617 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.433 losses_after_in_ep_bound:0.315 losses_after_rm_padding:0.315
+Training:   7%|██▍                               | 1400/20000 [14:46<3:14:01,  1.60step/s]INFO 2026-11-24 08:08:17 ot_train.py:894 step:1K smpl:22K ep:187 epch:1.78 loss:0.380 grdn:3.460 lr:9.9e-05 data_s:0.002 prep_s:0.006 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.422 losses_after_in_ep_bound:0.302 losses_after_rm_padding:0.302
+Training:   8%|██▋                               | 1600/20000 [16:52<3:12:15,  1.60step/s]INFO 2026-11-24 08:10:22 ot_train.py:894 step:2K smpl:26K ep:214 epch:2.04 loss:0.364 grdn:3.447 lr:9.9e-05 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.404 losses_after_in_ep_bound:0.289 losses_after_rm_padding:0.289
+Training:   9%|███                               | 1800/20000 [18:57<3:10:06,  1.60step/s]INFO 2026-11-24 08:12:27 ot_train.py:894 step:2K smpl:29K ep:241 epch:2.29 loss:0.348 grdn:3.147 lr:9.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.390 losses_after_in_ep_bound:0.275 losses_after_rm_padding:0.275
+Training:  10%|███▍                              | 2000/20000 [21:02<3:09:09,  1.59step/s]INFO 2026-11-24 08:14:32 ot_train.py:894 step:2K smpl:32K ep:268 epch:2.55 loss:0.332 grdn:3.209 lr:9.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.366 losses_after_in_ep_bound:0.266 losses_after_rm_padding:0.266
+Training:  11%|███▋                              | 2200/20000 [23:08<3:05:42,  1.60step/s]INFO 2026-11-24 08:16:38 ot_train.py:894 step:2K smpl:35K ep:294 epch:2.80 loss:0.320 grdn:3.076 lr:9.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.362 losses_after_in_ep_bound:0.255 losses_after_rm_padding:0.255
+Training:  12%|████                              | 2400/20000 [25:13<3:04:03,  1.59step/s]INFO 2026-11-24 08:18:43 ot_train.py:894 step:2K smpl:38K ep:321 epch:3.06 loss:0.311 grdn:2.981 lr:9.7e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.353 losses_after_in_ep_bound:0.246 losses_after_rm_padding:0.246
+Training:  13%|████▍                             | 2600/20000 [27:19<3:01:30,  1.60step/s]INFO 2026-11-24 08:20:49 ot_train.py:894 step:3K smpl:42K ep:348 epch:3.31 loss:0.298 grdn:2.974 lr:9.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.351 losses_after_in_ep_bound:0.237 losses_after_rm_padding:0.237
+Training:  14%|████▊                             | 2800/20000 [29:24<2:59:52,  1.59step/s]INFO 2026-11-24 08:22:54 ot_train.py:894 step:3K smpl:45K ep:375 epch:3.57 loss:0.297 grdn:2.827 lr:9.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.350 losses_after_in_ep_bound:0.236 losses_after_rm_padding:0.236
+Training:  15%|█████                             | 3000/20000 [31:29<2:57:25,  1.60step/s]INFO 2026-11-24 08:25:00 ot_train.py:894 step:3K smpl:48K ep:402 epch:3.82 loss:0.282 grdn:2.778 lr:9.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.333 losses_after_in_ep_bound:0.223 losses_after_rm_padding:0.223
+Training:  16%|█████▍                            | 3200/20000 [33:35<2:55:43,  1.59step/s]INFO 2026-11-24 08:27:05 ot_train.py:894 step:3K smpl:51K ep:428 epch:4.08 loss:0.279 grdn:2.774 lr:9.4e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.327 losses_after_in_ep_bound:0.222 losses_after_rm_padding:0.222
+Training:  17%|█████▊                            | 3400/20000 [35:40<2:53:08,  1.60step/s]INFO 2026-11-24 08:29:10 ot_train.py:894 step:3K smpl:54K ep:455 epch:4.33 loss:0.265 grdn:2.607 lr:9.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.321 losses_after_in_ep_bound:0.210 losses_after_rm_padding:0.210
+Training:  18%|██████                            | 3600/20000 [37:46<2:50:48,  1.60step/s]INFO 2026-11-24 08:31:16 ot_train.py:894 step:4K smpl:58K ep:482 epch:4.59 loss:0.261 grdn:2.640 lr:9.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.320 losses_after_in_ep_bound:0.205 losses_after_rm_padding:0.205
+Training:  19%|██████▍                           | 3800/20000 [39:51<2:49:22,  1.59step/s]INFO 2026-11-24 08:33:21 ot_train.py:894 step:4K smpl:61K ep:509 epch:4.84 loss:0.266 grdn:2.666 lr:9.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.320 losses_after_in_ep_bound:0.213 losses_after_rm_padding:0.213
+Training:  20%|██████▊                           | 4000/20000 [41:56<2:46:51,  1.60step/s]INFO 2026-11-24 08:35:26 ot_train.py:894 step:4K smpl:64K ep:535 epch:5.10 loss:0.246 grdn:2.604 lr:9.1e-05 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.292 losses_after_in_ep_bound:0.197 losses_after_rm_padding:0.197
+Training:  21%|███████▏                          | 4200/20000 [44:02<2:45:31,  1.59step/s]INFO 2026-11-24 08:37:32 ot_train.py:894 step:4K smpl:67K ep:562 epch:5.35 loss:0.240 grdn:2.461 lr:9.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.618 step_s:0.628 smp/s:25 mem_gb:6.02 losses_after_forward:0.288 losses_after_in_ep_bound:0.192 losses_after_rm_padding:0.192
+Training:  22%|███████▍                          | 4400/20000 [46:07<2:43:07,  1.59step/s]INFO 2026-11-24 08:39:37 ot_train.py:894 step:4K smpl:70K ep:589 epch:5.61 loss:0.239 grdn:2.434 lr:8.9e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.290 losses_after_in_ep_bound:0.189 losses_after_rm_padding:0.189
+Training:  23%|███████▊                          | 4600/20000 [48:13<2:40:21,  1.60step/s]INFO 2026-11-24 08:41:43 ot_train.py:894 step:5K smpl:74K ep:616 epch:5.86 loss:0.237 grdn:2.426 lr:8.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.290 losses_after_in_ep_bound:0.188 losses_after_rm_padding:0.188
+Training:  24%|████████▏                         | 4800/20000 [50:18<2:38:52,  1.59step/s]INFO 2026-11-24 08:43:48 ot_train.py:894 step:5K smpl:77K ep:642 epch:6.12 loss:0.227 grdn:2.467 lr:8.7e-05 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.287 losses_after_in_ep_bound:0.179 losses_after_rm_padding:0.179
+Training:  25%|████████▌                         | 5000/20000 [52:24<2:37:49,  1.58step/s]INFO 2026-11-24 08:45:54 ot_train.py:894 step:5K smpl:80K ep:669 epch:6.37 loss:0.226 grdn:2.405 lr:8.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.286 losses_after_in_ep_bound:0.178 losses_after_rm_padding:0.178
+Training:  26%|████████▊                         | 5200/20000 [54:29<2:35:01,  1.59step/s]INFO 2026-11-24 08:47:59 ot_train.py:894 step:5K smpl:83K ep:696 epch:6.63 loss:0.218 grdn:2.385 lr:8.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.274 losses_after_in_ep_bound:0.175 losses_after_rm_padding:0.175
+Training:  27%|█████████▏                        | 5400/20000 [56:35<2:32:26,  1.60step/s]INFO 2026-11-24 08:50:05 ot_train.py:894 step:5K smpl:86K ep:723 epch:6.88 loss:0.214 grdn:2.331 lr:8.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.628 smp/s:25 mem_gb:6.02 losses_after_forward:0.275 losses_after_in_ep_bound:0.170 losses_after_rm_padding:0.170
+Training:  28%|█████████▌                        | 5600/20000 [58:40<2:30:00,  1.60step/s]INFO 2026-11-24 08:52:10 ot_train.py:894 step:6K smpl:90K ep:750 epch:7.14 loss:0.210 grdn:2.218 lr:8.3e-05 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.260 losses_after_in_ep_bound:0.167 losses_after_rm_padding:0.167
+Training:  29%|█████████▎                      | 5800/20000 [1:00:45<2:28:14,  1.60step/s]INFO 2026-11-24 08:54:16 ot_train.py:894 step:6K smpl:93K ep:776 epch:7.39 loss:0.201 grdn:2.228 lr:8.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.615 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.264 losses_after_in_ep_bound:0.160 losses_after_rm_padding:0.160
+Training:  30%|█████████▌                      | 6000/20000 [1:02:51<2:25:26,  1.60step/s]INFO 2026-11-24 08:56:21 ot_train.py:894 step:6K smpl:96K ep:803 epch:7.65 loss:0.201 grdn:2.160 lr:8.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.267 losses_after_in_ep_bound:0.159 losses_after_rm_padding:0.159
+Training:  31%|█████████▉                      | 6200/20000 [1:04:56<2:23:37,  1.60step/s]INFO 2026-11-24 08:58:26 ot_train.py:894 step:6K smpl:99K ep:830 epch:7.90 loss:0.193 grdn:2.078 lr:7.9e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.263 losses_after_in_ep_bound:0.154 losses_after_rm_padding:0.154
+Training:  32%|██████████▏                     | 6400/20000 [1:07:02<2:21:47,  1.60step/s]INFO 2026-11-24 09:00:32 ot_train.py:894 step:6K smpl:102K ep:857 epch:8.16 loss:0.189 grdn:2.123 lr:7.8e-05 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.247 losses_after_in_ep_bound:0.150 losses_after_rm_padding:0.150
+Training:  33%|██████████▌                     | 6600/20000 [1:09:07<2:20:16,  1.59step/s]INFO 2026-11-24 09:02:37 ot_train.py:894 step:7K smpl:106K ep:883 epch:8.41 loss:0.184 grdn:2.054 lr:7.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.248 losses_after_in_ep_bound:0.147 losses_after_rm_padding:0.147
+Training:  34%|██████████▉                     | 6800/20000 [1:11:12<2:17:22,  1.60step/s]INFO 2026-11-24 09:04:42 ot_train.py:894 step:7K smpl:109K ep:910 epch:8.67 loss:0.186 grdn:2.088 lr:7.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.252 losses_after_in_ep_bound:0.148 losses_after_rm_padding:0.148
+Training:  35%|███████████▏                    | 7000/20000 [1:13:18<2:15:38,  1.60step/s]INFO 2026-11-24 09:06:48 ot_train.py:894 step:7K smpl:112K ep:937 epch:8.92 loss:0.177 grdn:2.003 lr:7.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.240 losses_after_in_ep_bound:0.140 losses_after_rm_padding:0.140
+Training:  36%|███████████▌                    | 7200/20000 [1:15:23<2:14:21,  1.59step/s]INFO 2026-11-24 09:08:53 ot_train.py:894 step:7K smpl:115K ep:964 epch:9.18 loss:0.173 grdn:1.939 lr:7.3e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.239 losses_after_in_ep_bound:0.138 losses_after_rm_padding:0.138
+Training:  37%|███████████▊                    | 7400/20000 [1:17:29<2:11:30,  1.60step/s]INFO 2026-11-24 09:10:59 ot_train.py:894 step:7K smpl:118K ep:991 epch:9.43 loss:0.172 grdn:2.038 lr:7.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.238 losses_after_in_ep_bound:0.135 losses_after_rm_padding:0.135
+Training:  38%|████████████▏                   | 7600/20000 [1:19:34<2:09:51,  1.59step/s]INFO 2026-11-24 09:13:04 ot_train.py:894 step:8K smpl:122K ep:1K epch:9.69 loss:0.165 grdn:1.861 lr:7.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.238 losses_after_in_ep_bound:0.132 losses_after_rm_padding:0.132
+Training:  39%|████████████▍                   | 7800/20000 [1:21:40<2:07:31,  1.59step/s]INFO 2026-11-24 09:15:10 ot_train.py:894 step:8K smpl:125K ep:1K epch:9.94 loss:0.167 grdn:1.949 lr:6.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.618 step_s:0.628 smp/s:25 mem_gb:6.02 losses_after_forward:0.233 losses_after_in_ep_bound:0.132 losses_after_rm_padding:0.132
+Training:  40%|████████████▊                   | 8000/20000 [1:23:45<2:05:30,  1.59step/s]INFO 2026-11-24 09:17:15 ot_train.py:894 step:8K smpl:128K ep:1K epch:10.20 loss:0.159 grdn:1.962 lr:6.7e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.223 losses_after_in_ep_bound:0.127 losses_after_rm_padding:0.127
+Training:  41%|█████████████                   | 8200/20000 [1:25:50<2:02:38,  1.60step/s]INFO 2026-11-24 09:19:21 ot_train.py:894 step:8K smpl:131K ep:1K epch:10.45 loss:0.159 grdn:1.967 lr:6.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.226 losses_after_in_ep_bound:0.125 losses_after_rm_padding:0.125
+Training:  42%|█████████████▍                  | 8400/20000 [1:27:56<2:00:53,  1.60step/s]INFO 2026-11-24 09:21:26 ot_train.py:894 step:8K smpl:134K ep:1K epch:10.71 loss:0.153 grdn:1.904 lr:6.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.224 losses_after_in_ep_bound:0.122 losses_after_rm_padding:0.122
+Training:  43%|█████████████▊                  | 8600/20000 [1:30:01<1:58:54,  1.60step/s]INFO 2026-11-24 09:23:31 ot_train.py:894 step:9K smpl:138K ep:1K epch:10.96 loss:0.150 grdn:1.821 lr:6.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.213 losses_after_in_ep_bound:0.120 losses_after_rm_padding:0.120
+Training:  44%|██████████████                  | 8800/20000 [1:32:07<1:57:03,  1.59step/s]INFO 2026-11-24 09:25:37 ot_train.py:894 step:9K smpl:141K ep:1K epch:11.22 loss:0.145 grdn:1.807 lr:6.1e-05 data_s:0.003 prep_s:0.007 updt_s:0.616 step_s:0.628 smp/s:25 mem_gb:6.01 losses_after_forward:0.222 losses_after_in_ep_bound:0.114 losses_after_rm_padding:0.114
+Training:  45%|██████████████▍                 | 9000/20000 [1:34:12<1:55:09,  1.59step/s]INFO 2026-11-24 09:27:42 ot_train.py:894 step:9K smpl:144K ep:1K epch:11.47 loss:0.144 grdn:1.735 lr:6.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.216 losses_after_in_ep_bound:0.114 losses_after_rm_padding:0.114
+Training:  46%|██████████████▋                 | 9200/20000 [1:36:17<1:52:38,  1.60step/s]INFO 2026-11-24 09:29:47 ot_train.py:894 step:9K smpl:147K ep:1K epch:11.73 loss:0.139 grdn:1.724 lr:5.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.208 losses_after_in_ep_bound:0.111 losses_after_rm_padding:0.111
+Training:  47%|███████████████                 | 9400/20000 [1:38:23<1:50:40,  1.60step/s]INFO 2026-11-24 09:31:53 ot_train.py:894 step:9K smpl:150K ep:1K epch:11.98 loss:0.139 grdn:1.802 lr:5.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.201 losses_after_in_ep_bound:0.110 losses_after_rm_padding:0.110
+Training:  48%|███████████████▎                | 9600/20000 [1:40:28<1:48:47,  1.59step/s]INFO 2026-11-24 09:33:58 ot_train.py:894 step:10K smpl:154K ep:1K epch:12.24 loss:0.134 grdn:1.746 lr:5.5e-05 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.210 losses_after_in_ep_bound:0.106 losses_after_rm_padding:0.106
+Training:  49%|███████████████▋                | 9800/20000 [1:42:34<1:46:38,  1.59step/s]INFO 2026-11-24 09:36:04 ot_train.py:894 step:10K smpl:157K ep:1K epch:12.49 loss:0.135 grdn:1.780 lr:5.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.618 step_s:0.628 smp/s:25 mem_gb:6.02 losses_after_forward:0.207 losses_after_in_ep_bound:0.108 losses_after_rm_padding:0.108
+Training:  50%|███████████████▌               | 10000/20000 [1:44:39<1:44:29,  1.60step/s]INFO 2026-11-24 09:38:09 ot_train.py:894 step:10K smpl:160K ep:1K epch:12.75 loss:0.131 grdn:1.673 lr:5.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.212 losses_after_in_ep_bound:0.103 losses_after_rm_padding:0.103
+Training:  51%|███████████████▊               | 10200/20000 [1:46:44<1:41:53,  1.60step/s]INFO 2026-11-24 09:40:14 ot_train.py:894 step:10K smpl:163K ep:1K epch:13.00 loss:0.129 grdn:1.646 lr:5.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.203 losses_after_in_ep_bound:0.104 losses_after_rm_padding:0.104
+Training:  52%|████████████████               | 10400/20000 [1:48:50<1:40:00,  1.60step/s]INFO 2026-11-24 09:42:20 ot_train.py:894 step:10K smpl:166K ep:1K epch:13.26 loss:0.124 grdn:1.613 lr:4.9e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.196 losses_after_in_ep_bound:0.099 losses_after_rm_padding:0.099
+Training:  53%|████████████████▍              | 10600/20000 [1:50:55<1:38:01,  1.60step/s]INFO 2026-11-24 09:44:25 ot_train.py:894 step:11K smpl:170K ep:1K epch:13.51 loss:0.121 grdn:1.577 lr:4.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.625 smp/s:26 mem_gb:6.02 losses_after_forward:0.190 losses_after_in_ep_bound:0.097 losses_after_rm_padding:0.097
+Training:  54%|████████████████▋              | 10800/20000 [1:53:00<1:35:32,  1.60step/s]INFO 2026-11-24 09:46:30 ot_train.py:894 step:11K smpl:173K ep:1K epch:13.77 loss:0.121 grdn:1.602 lr:4.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.199 losses_after_in_ep_bound:0.095 losses_after_rm_padding:0.095
+Training:  55%|█████████████████              | 11000/20000 [1:55:05<1:34:11,  1.59step/s]INFO 2026-11-24 09:48:36 ot_train.py:894 step:11K smpl:176K ep:1K epch:14.02 loss:0.119 grdn:1.587 lr:4.4e-05 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.196 losses_after_in_ep_bound:0.095 losses_after_rm_padding:0.095
+Training:  56%|█████████████████▎             | 11200/20000 [1:57:11<1:32:04,  1.59step/s]INFO 2026-11-24 09:50:41 ot_train.py:894 step:11K smpl:179K ep:1K epch:14.28 loss:0.118 grdn:1.600 lr:4.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.186 losses_after_in_ep_bound:0.094 losses_after_rm_padding:0.094
+Training:  57%|█████████████████▋             | 11400/20000 [1:59:16<1:30:10,  1.59step/s]INFO 2026-11-24 09:52:46 ot_train.py:894 step:11K smpl:182K ep:2K epch:14.53 loss:0.116 grdn:1.601 lr:4.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.195 losses_after_in_ep_bound:0.092 losses_after_rm_padding:0.092
+Training:  58%|█████████████████▉             | 11600/20000 [2:01:22<1:27:36,  1.60step/s]INFO 2026-11-24 09:54:52 ot_train.py:894 step:12K smpl:186K ep:2K epch:14.79 loss:0.115 grdn:1.565 lr:4.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.204 losses_after_in_ep_bound:0.091 losses_after_rm_padding:0.091
+Training:  59%|██████████████████▎            | 11800/20000 [2:03:27<1:25:37,  1.60step/s]INFO 2026-11-24 09:56:57 ot_train.py:894 step:12K smpl:189K ep:2K epch:15.04 loss:0.110 grdn:1.492 lr:3.8e-05 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.189 losses_after_in_ep_bound:0.087 losses_after_rm_padding:0.087
+Training:  60%|██████████████████▌            | 12000/20000 [2:05:33<1:23:37,  1.59step/s]INFO 2026-11-24 09:59:03 ot_train.py:894 step:12K smpl:192K ep:2K epch:15.30 loss:0.109 grdn:1.435 lr:3.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.194 losses_after_in_ep_bound:0.088 losses_after_rm_padding:0.088
+Training:  61%|██████████████████▉            | 12200/20000 [2:07:38<1:21:26,  1.60step/s]INFO 2026-11-24 10:01:08 ot_train.py:894 step:12K smpl:195K ep:2K epch:15.55 loss:0.110 grdn:1.433 lr:3.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.186 losses_after_in_ep_bound:0.088 losses_after_rm_padding:0.088
+Training:  62%|███████████████████▏           | 12400/20000 [2:09:43<1:19:35,  1.59step/s]INFO 2026-11-24 10:03:13 ot_train.py:894 step:12K smpl:198K ep:2K epch:15.81 loss:0.108 grdn:1.481 lr:3.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.192 losses_after_in_ep_bound:0.084 losses_after_rm_padding:0.084
+Training:  63%|███████████████████▌           | 12600/20000 [2:11:49<1:17:13,  1.60step/s]INFO 2026-11-24 10:05:19 ot_train.py:894 step:13K smpl:202K ep:2K epch:16.06 loss:0.105 grdn:1.470 lr:3.3e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.181 losses_after_in_ep_bound:0.084 losses_after_rm_padding:0.084
+Training:  64%|███████████████████▊           | 12800/20000 [2:13:54<1:15:11,  1.60step/s]INFO 2026-11-24 10:07:24 ot_train.py:894 step:13K smpl:205K ep:2K epch:16.32 loss:0.106 grdn:1.462 lr:3.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.195 losses_after_in_ep_bound:0.082 losses_after_rm_padding:0.082
+Training:  65%|████████████████████▏          | 13000/20000 [2:16:00<1:13:09,  1.59step/s]INFO 2026-11-24 10:09:30 ot_train.py:894 step:13K smpl:208K ep:2K epch:16.57 loss:0.104 grdn:1.453 lr:3.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.186 losses_after_in_ep_bound:0.082 losses_after_rm_padding:0.082
+Training:  66%|████████████████████▍          | 13200/20000 [2:18:05<1:10:57,  1.60step/s]INFO 2026-11-24 10:11:35 ot_train.py:894 step:13K smpl:211K ep:2K epch:16.83 loss:0.101 grdn:1.389 lr:2.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:25 mem_gb:6.02 losses_after_forward:0.188 losses_after_in_ep_bound:0.081 losses_after_rm_padding:0.081
+Training:  67%|████████████████████▊          | 13400/20000 [2:20:10<1:08:43,  1.60step/s]INFO 2026-11-24 10:13:41 ot_train.py:894 step:13K smpl:214K ep:2K epch:17.08 loss:0.102 grdn:1.440 lr:2.7e-05 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.180 losses_after_in_ep_bound:0.082 losses_after_rm_padding:0.082
+Training:  68%|█████████████████████          | 13600/20000 [2:22:16<1:06:49,  1.60step/s]INFO 2026-11-24 10:15:46 ot_train.py:894 step:14K smpl:218K ep:2K epch:17.34 loss:0.101 grdn:1.414 lr:2.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.186 losses_after_in_ep_bound:0.081 losses_after_rm_padding:0.081
+Training:  69%|█████████████████████▍         | 13800/20000 [2:24:21<1:04:32,  1.60step/s]INFO 2026-11-24 10:17:51 ot_train.py:894 step:14K smpl:221K ep:2K epch:17.59 loss:0.100 grdn:1.439 lr:2.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.183 losses_after_in_ep_bound:0.079 losses_after_rm_padding:0.079
+Training:  70%|█████████████████████▋         | 14000/20000 [2:26:26<1:02:38,  1.60step/s]INFO 2026-11-24 10:19:57 ot_train.py:894 step:14K smpl:224K ep:2K epch:17.85 loss:0.098 grdn:1.372 lr:2.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.180 losses_after_in_ep_bound:0.078 losses_after_rm_padding:0.078
+Training:  71%|██████████████████████         | 14200/20000 [2:28:32<1:00:36,  1.59step/s]INFO 2026-11-24 10:22:02 ot_train.py:894 step:14K smpl:227K ep:2K epch:18.10 loss:0.096 grdn:1.377 lr:2.2e-05 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.179 losses_after_in_ep_bound:0.076 losses_after_rm_padding:0.076
+Training:  72%|███████████████████████▊         | 14400/20000 [2:30:37<58:32,  1.59step/s]INFO 2026-11-24 10:24:07 ot_train.py:894 step:14K smpl:230K ep:2K epch:18.36 loss:0.094 grdn:1.355 lr:2.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.189 losses_after_in_ep_bound:0.075 losses_after_rm_padding:0.075
+Training:  73%|████████████████████████         | 14600/20000 [2:32:43<56:20,  1.60step/s]INFO 2026-11-24 10:26:13 ot_train.py:894 step:15K smpl:234K ep:2K epch:18.61 loss:0.097 grdn:1.339 lr:2.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.182 losses_after_in_ep_bound:0.077 losses_after_rm_padding:0.077
+Training:  74%|████████████████████████▍        | 14800/20000 [2:34:48<54:19,  1.60step/s]INFO 2026-11-24 10:28:18 ot_train.py:894 step:15K smpl:237K ep:2K epch:18.87 loss:0.095 grdn:1.355 lr:1.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.170 losses_after_in_ep_bound:0.076 losses_after_rm_padding:0.076
+Training:  75%|████████████████████████▊        | 15000/20000 [2:36:53<52:23,  1.59step/s]INFO 2026-11-24 10:30:23 ot_train.py:894 step:15K smpl:240K ep:2K epch:19.12 loss:0.095 grdn:1.279 lr:1.7e-05 data_s:0.004 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.182 losses_after_in_ep_bound:0.075 losses_after_rm_padding:0.075
+Training:  76%|█████████████████████████        | 15200/20000 [2:38:59<49:46,  1.61step/s]INFO 2026-11-24 10:32:29 ot_train.py:894 step:15K smpl:243K ep:2K epch:19.38 loss:0.091 grdn:1.339 lr:1.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.182 losses_after_in_ep_bound:0.073 losses_after_rm_padding:0.073
+Training:  77%|█████████████████████████▍       | 15400/20000 [2:41:04<48:03,  1.60step/s]INFO 2026-11-24 10:34:34 ot_train.py:894 step:15K smpl:246K ep:2K epch:19.63 loss:0.091 grdn:1.286 lr:1.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.628 smp/s:25 mem_gb:6.02 losses_after_forward:0.172 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  78%|█████████████████████████▋       | 15600/20000 [2:43:10<45:54,  1.60step/s]INFO 2026-11-24 10:36:40 ot_train.py:894 step:16K smpl:250K ep:2K epch:19.89 loss:0.091 grdn:1.296 lr:1.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.181 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  79%|██████████████████████████       | 15800/20000 [2:45:15<43:55,  1.59step/s]INFO 2026-11-24 10:38:45 ot_train.py:894 step:16K smpl:253K ep:2K epch:20.14 loss:0.090 grdn:1.307 lr:1.3e-05 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.174 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  80%|██████████████████████████▍      | 16000/20000 [2:47:20<41:46,  1.60step/s]INFO 2026-11-24 10:40:50 ot_train.py:894 step:16K smpl:256K ep:2K epch:20.40 loss:0.090 grdn:1.268 lr:1.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.615 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.184 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  81%|██████████████████████████▋      | 16200/20000 [2:49:26<39:34,  1.60step/s]INFO 2026-11-24 10:42:56 ot_train.py:894 step:16K smpl:259K ep:2K epch:20.65 loss:0.089 grdn:1.258 lr:1.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.180 losses_after_in_ep_bound:0.071 losses_after_rm_padding:0.071
+Training:  82%|███████████████████████████      | 16400/20000 [2:51:35<40:48,  1.47step/s]INFO 2026-11-24 10:45:05 ot_train.py:894 step:16K smpl:262K ep:2K epch:20.91 loss:0.089 grdn:1.275 lr:1.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.635 step_s:0.646 smp/s:25 mem_gb:6.02 losses_after_forward:0.172 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  83%|███████████████████████████▍     | 16600/20000 [2:53:49<36:21,  1.56step/s]INFO 2026-11-24 10:47:19 ot_train.py:894 step:17K smpl:266K ep:2K epch:21.16 loss:0.090 grdn:1.277 lr:9.7e-06 data_s:0.004 prep_s:0.007 updt_s:0.657 step_s:0.670 smp/s:24 mem_gb:6.01 losses_after_forward:0.170 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  84%|███████████████████████████▋     | 16800/20000 [2:55:58<34:49,  1.53step/s]INFO 2026-11-24 10:49:28 ot_train.py:894 step:17K smpl:269K ep:2K epch:21.42 loss:0.088 grdn:1.238 lr:8.9e-06 data_s:0.002 prep_s:0.007 updt_s:0.635 step_s:0.646 smp/s:25 mem_gb:6.02 losses_after_forward:0.178 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  85%|████████████████████████████     | 17000/20000 [2:58:07<32:50,  1.52step/s]INFO 2026-11-24 10:51:37 ot_train.py:894 step:17K smpl:272K ep:2K epch:21.67 loss:0.087 grdn:1.280 lr:8.2e-06 data_s:0.002 prep_s:0.007 updt_s:0.636 step_s:0.647 smp/s:25 mem_gb:6.02 losses_after_forward:0.171 losses_after_in_ep_bound:0.069 losses_after_rm_padding:0.069
+Training:  86%|████████████████████████████▍    | 17200/20000 [3:00:14<29:00,  1.61step/s]INFO 2026-11-24 10:53:44 ot_train.py:894 step:17K smpl:275K ep:2K epch:21.93 loss:0.088 grdn:1.277 lr:7.5e-06 data_s:0.002 prep_s:0.007 updt_s:0.621 step_s:0.631 smp/s:25 mem_gb:6.02 losses_after_forward:0.176 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  87%|████████████████████████████▋    | 17400/20000 [3:02:19<27:07,  1.60step/s]INFO 2026-11-24 10:55:49 ot_train.py:894 step:17K smpl:278K ep:2K epch:22.18 loss:0.088 grdn:1.231 lr:6.8e-06 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.177 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  88%|█████████████████████████████    | 17600/20000 [3:04:24<25:04,  1.60step/s]INFO 2026-11-24 10:57:54 ot_train.py:894 step:18K smpl:282K ep:2K epch:22.44 loss:0.087 grdn:1.239 lr:6.2e-06 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.180 losses_after_in_ep_bound:0.069 losses_after_rm_padding:0.069
+Training:  89%|█████████████████████████████▎   | 17800/20000 [3:06:30<23:00,  1.59step/s]INFO 2026-11-24 11:00:00 ot_train.py:894 step:18K smpl:285K ep:2K epch:22.69 loss:0.087 grdn:1.214 lr:5.6e-06 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.171 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  90%|█████████████████████████████▋   | 18000/20000 [3:08:35<20:55,  1.59step/s]INFO 2026-11-24 11:02:05 ot_train.py:894 step:18K smpl:288K ep:2K epch:22.95 loss:0.089 grdn:1.251 lr:5.1e-06 data_s:0.002 prep_s:0.006 updt_s:0.616 step_s:0.625 smp/s:26 mem_gb:6.02 losses_after_forward:0.177 losses_after_in_ep_bound:0.071 losses_after_rm_padding:0.071
+Training:  91%|██████████████████████████████   | 18200/20000 [3:10:40<18:39,  1.61step/s]INFO 2026-11-24 11:04:10 ot_train.py:894 step:18K smpl:291K ep:2K epch:23.20 loss:0.086 grdn:1.237 lr:4.7e-06 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.180 losses_after_in_ep_bound:0.068 losses_after_rm_padding:0.068
+Training:  92%|██████████████████████████████▎  | 18400/20000 [3:12:45<16:41,  1.60step/s]INFO 2026-11-24 11:06:16 ot_train.py:894 step:18K smpl:294K ep:2K epch:23.46 loss:0.086 grdn:1.183 lr:4.2e-06 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.171 losses_after_in_ep_bound:0.069 losses_after_rm_padding:0.069
+Training:  93%|██████████████████████████████▋  | 18600/20000 [3:14:51<14:39,  1.59step/s]INFO 2026-11-24 11:08:21 ot_train.py:894 step:19K smpl:298K ep:2K epch:23.71 loss:0.089 grdn:1.231 lr:3.8e-06 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.186 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  94%|███████████████████████████████  | 18800/20000 [3:16:56<12:33,  1.59step/s]INFO 2026-11-24 11:10:26 ot_train.py:894 step:19K smpl:301K ep:3K epch:23.97 loss:0.085 grdn:1.211 lr:3.5e-06 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.176 losses_after_in_ep_bound:0.067 losses_after_rm_padding:0.067
+Training:  95%|███████████████████████████████▎ | 19000/20000 [3:19:02<10:26,  1.60step/s]INFO 2026-11-24 11:12:32 ot_train.py:894 step:19K smpl:304K ep:3K epch:24.22 loss:0.087 grdn:1.255 lr:3.2e-06 data_s:0.003 prep_s:0.007 updt_s:0.615 step_s:0.627 smp/s:26 mem_gb:6.01 losses_after_forward:0.183 losses_after_in_ep_bound:0.069 losses_after_rm_padding:0.069
+Training:  96%|███████████████████████████████▋ | 19200/20000 [3:21:07<08:22,  1.59step/s]INFO 2026-11-24 11:14:37 ot_train.py:894 step:19K smpl:307K ep:3K epch:24.48 loss:0.087 grdn:1.228 lr:3.0e-06 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.171 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  97%|████████████████████████████████ | 19400/20000 [3:23:13<06:17,  1.59step/s]INFO 2026-11-24 11:16:43 ot_train.py:894 step:19K smpl:310K ep:3K epch:24.73 loss:0.086 grdn:1.234 lr:2.8e-06 data_s:0.002 prep_s:0.007 updt_s:0.616 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.174 losses_after_in_ep_bound:0.067 losses_after_rm_padding:0.067
+Training:  98%|████████████████████████████████▎| 19600/20000 [3:25:18<04:10,  1.60step/s]INFO 2026-11-24 11:18:48 ot_train.py:894 step:20K smpl:314K ep:3K epch:24.99 loss:0.087 grdn:1.219 lr:2.7e-06 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.626 smp/s:26 mem_gb:6.02 losses_after_forward:0.172 losses_after_in_ep_bound:0.070 losses_after_rm_padding:0.070
+Training:  99%|████████████████████████████████▋| 19800/20000 [3:27:23<02:05,  1.60step/s]INFO 2026-11-24 11:20:53 ot_train.py:894 step:20K smpl:317K ep:3K epch:25.24 loss:0.084 grdn:1.189 lr:2.6e-06 data_s:0.003 prep_s:0.007 updt_s:0.614 step_s:0.626 smp/s:26 mem_gb:6.01 losses_after_forward:0.167 losses_after_in_ep_bound:0.067 losses_after_rm_padding:0.067
+Training: 100%|█████████████████████████████████| 20000/20000 [3:29:28<00:00,  1.60step/s]INFO 2026-11-24 11:22:59 ot_train.py:894 step:20K smpl:320K ep:3K epch:25.50 loss:0.084 grdn:1.245 lr:2.5e-06 data_s:0.002 prep_s:0.007 updt_s:0.617 step_s:0.627 smp/s:26 mem_gb:6.02 losses_after_forward:0.177 losses_after_in_ep_bound:0.067 losses_after_rm_padding:0.067
+INFO 2026-11-24 11:22:59 ot_train.py:936 Checkpoint policy after step 20000
+INFO 2026-11-24 11:23:01 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_cond_v1/checkpoints/020000/pretrained_model!
+Training: 100%|█████████████████████████████████| 20000/20000 [3:29:31<00:00,  1.59step/s]
+INFO 2026-11-24 11:23:01 t_train.py:1026 End of training
+
+
+
+
+baseline:
+root@ed7db9236a46:/data/projects/cad-prior-vla# PYTHONPATH=/data/projects/cad-prior-vla/lerobot/src \
+lerobot-train \
+  --policy.path=lerobot/smolvla_base \
+  --policy.use_cad_control=false \
+  --dataset.repo_id=local/reach_grid \
+  --dataset.root=/data/shared/models/huggingface/lerobot/local/reach_grid \
+  --trackio.enable=false --policy.push_to_hub=false \
+  --output_dir=/data/shared/models/ckpt/reach_base_v1 \
+  --batch_size=16 --steps=20000 --save_freq=5000 \
+  --rename_map='{"observation.images.head":"observation.images.camera1","observation.images.wrist":"observation.images.camera2"}' \
+  --policy.empty_cameras=1
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO 2026-11-25 10:34:59 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 16,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/reach_grid',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': '/data/shared/models/huggingface/lerobot/local/reach_grid',
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 9,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'smolvla',
+ 'log_freq': 200,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0001,
+               'type': 'adamw',
+               'weight_decay': 1e-10},
+ 'output_dir': '/data/shared/models/ckpt/reach_base_v1',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'cad_cond_dim': 2,
+            'cad_num_tokens': 1,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 1,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': True,
+            'input_features': {'observation.images.camera1': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera3': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [6],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': 'lerobot/smolvla_base',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'repo_id': None,
+            'resize_imgs_with_padding': [512, 512],
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': True,
+            'train_state_proj': True,
+            'type': 'smolvla',
+            'use_amp': False,
+            'use_cache': True,
+            'use_cad_control': False,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.head': 'observation.images.camera1',
+                'observation.images.wrist': 'observation.images.camera2'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 5000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 0.0001,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 20000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-11-25 10:34:59 ot_train.py:572 Logs will be saved locally.
+INFO 2026-11-25 10:34:59 ot_train.py:589 Creating dataset
+INFO 2026-11-25 10:34:59 ot_train.py:628 Creating policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|████████████████████████████████| 489/489 [00:00<00:00, 1058.18it/s]
+Reducing the number of VLM layers to 16 ...
+INFO 2026-11-25 10:35:05 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-11-25 10:35:05 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
+INFO 2026-11-25 10:35:05 ot_train.py:784 Output dir: /data/shared/models/ckpt/reach_base_v1
+INFO 2026-11-25 10:35:05 ot_train.py:791 cfg.steps=20000 (20K)
+INFO 2026-11-25 10:35:05 ot_train.py:792 dataset.num_frames=12551 (13K)
+INFO 2026-11-25 10:35:05 ot_train.py:793 dataset.num_episodes=105
+INFO 2026-11-25 10:35:05 ot_train.py:794 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-11-25 10:35:05 ot_train.py:799 num_learnable_params=99880992 (100M)
+INFO 2026-11-25 10:35:05 ot_train.py:800 num_total_params=450046176 (450M)
+Training:   0%|                                               | 0/20000 [00:00<?, ?step/s]INFO 2026-11-25 10:35:05 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 16
+Training:   1%|▎                                  | 200/20000 [02:13<3:24:42,  1.61step/s]INFO 2026-11-25 10:37:18 ot_train.py:894 step:200 smpl:3K ep:27 epch:0.25 loss:0.786 grdn:6.612 lr:1.5e-05 data_s:0.032 prep_s:0.005 updt_s:0.627 step_s:0.665 smp/s:24 mem_gb:5.97 losses_after_forward:0.739 losses_after_in_ep_bound:0.625 losses_after_rm_padding:0.625
+Training:   2%|▋                                  | 400/20000 [04:16<3:21:28,  1.62step/s]INFO 2026-11-25 10:39:22 ot_train.py:894 step:400 smpl:6K ep:54 epch:0.51 loss:0.528 grdn:4.969 lr:4.5e-05 data_s:0.002 prep_s:0.005 updt_s:0.610 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.529 losses_after_in_ep_bound:0.420 losses_after_rm_padding:0.420
+Training:   3%|█                                  | 600/20000 [06:20<3:19:29,  1.62step/s]INFO 2026-11-25 10:41:26 ot_train.py:894 step:600 smpl:10K ep:80 epch:0.76 loss:0.516 grdn:4.926 lr:7.5e-05 data_s:0.002 prep_s:0.005 updt_s:0.611 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.525 losses_after_in_ep_bound:0.409 losses_after_rm_padding:0.409
+Training:   4%|█▍                                 | 800/20000 [08:24<3:18:41,  1.61step/s]INFO 2026-11-25 10:43:30 ot_train.py:894 step:800 smpl:13K ep:107 epch:1.02 loss:0.485 grdn:4.451 lr:9.8e-05 data_s:0.003 prep_s:0.005 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.497 losses_after_in_ep_bound:0.386 losses_after_rm_padding:0.386
+Training:   5%|█▋                                | 1000/20000 [10:28<3:16:02,  1.62step/s]INFO 2026-11-25 10:45:34 ot_train.py:894 step:1K smpl:16K ep:134 epch:1.27 loss:0.441 grdn:3.989 lr:1.0e-04 data_s:0.002 prep_s:0.005 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.458 losses_after_in_ep_bound:0.352 losses_after_rm_padding:0.352
+Training:   6%|██                                | 1200/20000 [12:32<3:13:48,  1.62step/s]INFO 2026-11-25 10:47:37 ot_train.py:894 step:1K smpl:19K ep:161 epch:1.53 loss:0.411 grdn:3.634 lr:9.9e-05 data_s:0.002 prep_s:0.005 updt_s:0.610 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.436 losses_after_in_ep_bound:0.324 losses_after_rm_padding:0.324
+Training:   7%|██▍                               | 1400/20000 [14:36<3:11:23,  1.62step/s]INFO 2026-11-25 10:49:41 ot_train.py:894 step:1K smpl:22K ep:187 epch:1.78 loss:0.385 grdn:3.597 lr:9.9e-05 data_s:0.002 prep_s:0.005 updt_s:0.611 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.416 losses_after_in_ep_bound:0.307 losses_after_rm_padding:0.307
+Training:   8%|██▋                               | 1600/20000 [16:40<3:09:15,  1.62step/s]INFO 2026-11-25 10:51:45 ot_train.py:894 step:2K smpl:26K ep:214 epch:2.04 loss:0.368 grdn:3.529 lr:9.9e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.398 losses_after_in_ep_bound:0.292 losses_after_rm_padding:0.292
+Training:   9%|███                               | 1800/20000 [18:43<3:07:58,  1.61step/s]INFO 2026-11-25 10:53:49 ot_train.py:894 step:2K smpl:29K ep:241 epch:2.29 loss:0.348 grdn:3.253 lr:9.8e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.380 losses_after_in_ep_bound:0.275 losses_after_rm_padding:0.275
+Training:  10%|███▍                              | 2000/20000 [20:47<3:06:09,  1.61step/s]INFO 2026-11-25 10:55:53 ot_train.py:894 step:2K smpl:32K ep:268 epch:2.55 loss:0.331 grdn:3.181 lr:9.8e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.367 losses_after_in_ep_bound:0.265 losses_after_rm_padding:0.265
+Training:  11%|███▋                              | 2200/20000 [22:51<3:03:48,  1.61step/s]INFO 2026-11-25 10:57:57 ot_train.py:894 step:2K smpl:35K ep:294 epch:2.80 loss:0.320 grdn:3.092 lr:9.7e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.366 losses_after_in_ep_bound:0.255 losses_after_rm_padding:0.255
+Training:  12%|████                              | 2400/20000 [24:55<3:01:19,  1.62step/s]INFO 2026-11-25 11:00:01 ot_train.py:894 step:2K smpl:38K ep:321 epch:3.06 loss:0.319 grdn:3.281 lr:9.7e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.357 losses_after_in_ep_bound:0.252 losses_after_rm_padding:0.252
+Training:  13%|████▍                             | 2600/20000 [26:59<2:59:06,  1.62step/s]INFO 2026-11-25 11:02:05 ot_train.py:894 step:3K smpl:42K ep:348 epch:3.31 loss:0.299 grdn:3.005 lr:9.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.350 losses_after_in_ep_bound:0.238 losses_after_rm_padding:0.238
+Training:  14%|████▊                             | 2800/20000 [29:03<2:57:28,  1.62step/s]INFO 2026-11-25 11:04:09 ot_train.py:894 step:3K smpl:45K ep:375 epch:3.57 loss:0.295 grdn:3.018 lr:9.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.340 losses_after_in_ep_bound:0.234 losses_after_rm_padding:0.234
+Training:  15%|█████                             | 3000/20000 [31:07<2:55:50,  1.61step/s]INFO 2026-11-25 11:06:13 ot_train.py:894 step:3K smpl:48K ep:402 epch:3.82 loss:0.287 grdn:3.070 lr:9.5e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.325 losses_after_in_ep_bound:0.228 losses_after_rm_padding:0.228
+Training:  16%|█████▍                            | 3200/20000 [33:11<2:53:31,  1.61step/s]INFO 2026-11-25 11:08:17 ot_train.py:894 step:3K smpl:51K ep:428 epch:4.08 loss:0.278 grdn:2.920 lr:9.4e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.321 losses_after_in_ep_bound:0.222 losses_after_rm_padding:0.222
+Training:  17%|█████▊                            | 3400/20000 [35:16<2:51:36,  1.61step/s]INFO 2026-11-25 11:10:21 ot_train.py:894 step:3K smpl:54K ep:455 epch:4.33 loss:0.264 grdn:2.733 lr:9.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.310 losses_after_in_ep_bound:0.210 losses_after_rm_padding:0.210
+Training:  18%|██████                            | 3600/20000 [37:20<2:49:16,  1.61step/s]INFO 2026-11-25 11:12:25 ot_train.py:894 step:4K smpl:58K ep:482 epch:4.59 loss:0.255 grdn:2.621 lr:9.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.309 losses_after_in_ep_bound:0.200 losses_after_rm_padding:0.200
+Training:  19%|██████▍                           | 3800/20000 [39:24<2:47:56,  1.61step/s]INFO 2026-11-25 11:14:30 ot_train.py:894 step:4K smpl:61K ep:509 epch:4.84 loss:0.259 grdn:2.656 lr:9.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.304 losses_after_in_ep_bound:0.206 losses_after_rm_padding:0.206
+Training:  20%|██████▊                           | 4000/20000 [41:28<2:44:57,  1.62step/s]INFO 2026-11-25 11:16:34 ot_train.py:894 step:4K smpl:64K ep:535 epch:5.10 loss:0.245 grdn:2.639 lr:9.1e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.283 losses_after_in_ep_bound:0.196 losses_after_rm_padding:0.196
+Training:  21%|███████▏                          | 4200/20000 [43:32<2:44:17,  1.60step/s]INFO 2026-11-25 11:18:38 ot_train.py:894 step:4K smpl:67K ep:562 epch:5.35 loss:0.235 grdn:2.492 lr:9.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.280 losses_after_in_ep_bound:0.188 losses_after_rm_padding:0.188
+Training:  22%|███████▍                          | 4400/20000 [45:36<2:40:56,  1.62step/s]INFO 2026-11-25 11:20:42 ot_train.py:894 step:4K smpl:70K ep:589 epch:5.61 loss:0.242 grdn:2.633 lr:8.9e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.294 losses_after_in_ep_bound:0.191 losses_after_rm_padding:0.191
+Training:  23%|███████▊                          | 4600/20000 [47:40<2:39:34,  1.61step/s]INFO 2026-11-25 11:22:46 ot_train.py:894 step:5K smpl:74K ep:616 epch:5.86 loss:0.229 grdn:2.515 lr:8.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.280 losses_after_in_ep_bound:0.182 losses_after_rm_padding:0.182
+Training:  24%|████████▏                         | 4800/20000 [49:45<2:37:28,  1.61step/s]INFO 2026-11-25 11:24:50 ot_train.py:894 step:5K smpl:77K ep:642 epch:6.12 loss:0.224 grdn:2.490 lr:8.7e-05 data_s:0.003 prep_s:0.007 updt_s:0.610 step_s:0.621 smp/s:26 mem_gb:5.96 losses_after_forward:0.286 losses_after_in_ep_bound:0.178 losses_after_rm_padding:0.178
+Training:  25%|████████▌                         | 5000/20000 [51:49<2:35:39,  1.61step/s]INFO 2026-11-25 11:26:54 ot_train.py:894 step:5K smpl:80K ep:669 epch:6.37 loss:0.221 grdn:2.479 lr:8.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.286 losses_after_in_ep_bound:0.174 losses_after_rm_padding:0.174
+INFO 2026-11-25 11:26:54 ot_train.py:936 Checkpoint policy after step 5000
+INFO 2026-11-25 11:26:56 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_base_v1/checkpoints/005000/pretrained_model!
+Training:  26%|████████▊                         | 5200/20000 [53:56<2:33:37,  1.61step/s]INFO 2026-11-25 11:29:01 ot_train.py:894 step:5K smpl:83K ep:696 epch:6.63 loss:0.207 grdn:2.333 lr:8.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.258 losses_after_in_ep_bound:0.166 losses_after_rm_padding:0.166
+Training:  27%|█████████▏                        | 5400/20000 [56:00<2:31:02,  1.61step/s]INFO 2026-11-25 11:31:05 ot_train.py:894 step:5K smpl:86K ep:723 epch:6.88 loss:0.207 grdn:2.337 lr:8.4e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.263 losses_after_in_ep_bound:0.165 losses_after_rm_padding:0.165
+Training:  28%|█████████▌                        | 5600/20000 [58:03<2:29:02,  1.61step/s]INFO 2026-11-25 11:33:09 ot_train.py:894 step:6K smpl:90K ep:750 epch:7.14 loss:0.202 grdn:2.250 lr:8.3e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.255 losses_after_in_ep_bound:0.160 losses_after_rm_padding:0.160
+Training:  29%|█████████▎                      | 5800/20000 [1:00:07<2:26:09,  1.62step/s]INFO 2026-11-25 11:35:13 ot_train.py:894 step:6K smpl:93K ep:776 epch:7.39 loss:0.193 grdn:2.183 lr:8.2e-05 data_s:0.002 prep_s:0.006 updt_s:0.608 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.250 losses_after_in_ep_bound:0.153 losses_after_rm_padding:0.153
+Training:  30%|█████████▌                      | 6000/20000 [1:02:11<2:25:02,  1.61step/s]INFO 2026-11-25 11:37:17 ot_train.py:894 step:6K smpl:96K ep:803 epch:7.65 loss:0.195 grdn:2.285 lr:8.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.262 losses_after_in_ep_bound:0.154 losses_after_rm_padding:0.154
+Training:  31%|█████████▉                      | 6200/20000 [1:04:15<2:22:28,  1.61step/s]INFO 2026-11-25 11:39:21 ot_train.py:894 step:6K smpl:99K ep:830 epch:7.90 loss:0.189 grdn:2.130 lr:7.9e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.248 losses_after_in_ep_bound:0.150 losses_after_rm_padding:0.150
+Training:  32%|██████████▏                     | 6400/20000 [1:06:19<2:19:53,  1.62step/s]INFO 2026-11-25 11:41:25 ot_train.py:894 step:6K smpl:102K ep:857 epch:8.16 loss:0.183 grdn:2.113 lr:7.8e-05 data_s:0.003 prep_s:0.007 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.240 losses_after_in_ep_bound:0.145 losses_after_rm_padding:0.145
+Training:  33%|██████████▌                     | 6600/20000 [1:08:23<2:18:41,  1.61step/s]INFO 2026-11-25 11:43:29 ot_train.py:894 step:7K smpl:106K ep:883 epch:8.41 loss:0.178 grdn:2.183 lr:7.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.242 losses_after_in_ep_bound:0.142 losses_after_rm_padding:0.142
+Training:  34%|██████████▉                     | 6800/20000 [1:10:27<2:16:44,  1.61step/s]INFO 2026-11-25 11:45:33 ot_train.py:894 step:7K smpl:109K ep:910 epch:8.67 loss:0.180 grdn:2.103 lr:7.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.232 losses_after_in_ep_bound:0.144 losses_after_rm_padding:0.144
+Training:  35%|███████████▏                    | 7000/20000 [1:12:32<2:14:14,  1.61step/s]INFO 2026-11-25 11:47:38 ot_train.py:894 step:7K smpl:112K ep:937 epch:8.92 loss:0.171 grdn:2.006 lr:7.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.612 step_s:0.622 smp/s:26 mem_gb:5.97 losses_after_forward:0.233 losses_after_in_ep_bound:0.135 losses_after_rm_padding:0.135
+Training:  36%|███████████▌                    | 7200/20000 [1:14:36<2:12:52,  1.61step/s]INFO 2026-11-25 11:49:42 ot_train.py:894 step:7K smpl:115K ep:964 epch:9.18 loss:0.165 grdn:2.035 lr:7.3e-05 data_s:0.003 prep_s:0.007 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.231 losses_after_in_ep_bound:0.131 losses_after_rm_padding:0.131
+Training:  37%|███████████▊                    | 7400/20000 [1:16:40<2:09:28,  1.62step/s]INFO 2026-11-25 11:51:46 ot_train.py:894 step:7K smpl:118K ep:991 epch:9.43 loss:0.159 grdn:1.952 lr:7.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.217 losses_after_in_ep_bound:0.125 losses_after_rm_padding:0.125
+Training:  38%|████████████▏                   | 7600/20000 [1:18:44<2:07:54,  1.62step/s]INFO 2026-11-25 11:53:50 ot_train.py:894 step:8K smpl:122K ep:1K epch:9.69 loss:0.161 grdn:1.939 lr:7.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.223 losses_after_in_ep_bound:0.128 losses_after_rm_padding:0.128
+Training:  39%|████████████▍                   | 7800/20000 [1:20:48<2:05:40,  1.62step/s]INFO 2026-11-25 11:55:54 ot_train.py:894 step:8K smpl:125K ep:1K epch:9.94 loss:0.156 grdn:1.936 lr:6.8e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.221 losses_after_in_ep_bound:0.123 losses_after_rm_padding:0.123
+Training:  40%|████████████▊                   | 8000/20000 [1:22:52<2:03:46,  1.62step/s]INFO 2026-11-25 11:57:58 ot_train.py:894 step:8K smpl:128K ep:1K epch:10.20 loss:0.147 grdn:1.808 lr:6.7e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.210 losses_after_in_ep_bound:0.117 losses_after_rm_padding:0.117
+Training:  41%|█████████████                   | 8200/20000 [1:24:56<2:01:35,  1.62step/s]INFO 2026-11-25 12:00:02 ot_train.py:894 step:8K smpl:131K ep:1K epch:10.45 loss:0.152 grdn:1.966 lr:6.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.216 losses_after_in_ep_bound:0.119 losses_after_rm_padding:0.119
+Training:  42%|█████████████▍                  | 8400/20000 [1:27:00<2:00:17,  1.61step/s]INFO 2026-11-25 12:02:06 ot_train.py:894 step:8K smpl:134K ep:1K epch:10.71 loss:0.145 grdn:1.900 lr:6.4e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.204 losses_after_in_ep_bound:0.115 losses_after_rm_padding:0.115
+Training:  43%|█████████████▊                  | 8600/20000 [1:29:05<1:58:20,  1.61step/s]INFO 2026-11-25 12:04:10 ot_train.py:894 step:9K smpl:138K ep:1K epch:10.96 loss:0.144 grdn:1.820 lr:6.3e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.212 losses_after_in_ep_bound:0.116 losses_after_rm_padding:0.116
+Training:  44%|██████████████                  | 8800/20000 [1:31:09<1:55:39,  1.61step/s]INFO 2026-11-25 12:06:14 ot_train.py:894 step:9K smpl:141K ep:1K epch:11.22 loss:0.138 grdn:1.803 lr:6.1e-05 data_s:0.003 prep_s:0.007 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.212 losses_after_in_ep_bound:0.109 losses_after_rm_padding:0.109
+Training:  45%|██████████████▍                 | 9000/20000 [1:33:13<1:53:50,  1.61step/s]INFO 2026-11-25 12:08:18 ot_train.py:894 step:9K smpl:144K ep:1K epch:11.47 loss:0.133 grdn:1.736 lr:6.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.202 losses_after_in_ep_bound:0.105 losses_after_rm_padding:0.105
+Training:  46%|██████████████▋                 | 9200/20000 [1:35:17<1:52:35,  1.60step/s]INFO 2026-11-25 12:10:23 ot_train.py:894 step:9K smpl:147K ep:1K epch:11.73 loss:0.132 grdn:1.738 lr:5.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.194 losses_after_in_ep_bound:0.105 losses_after_rm_padding:0.105
+Training:  47%|███████████████                 | 9400/20000 [1:37:21<1:49:41,  1.61step/s]INFO 2026-11-25 12:12:27 ot_train.py:894 step:9K smpl:150K ep:1K epch:11.98 loss:0.130 grdn:1.766 lr:5.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.195 losses_after_in_ep_bound:0.103 losses_after_rm_padding:0.103
+Training:  48%|███████████████▎                | 9600/20000 [1:39:26<1:47:45,  1.61step/s]INFO 2026-11-25 12:14:31 ot_train.py:894 step:10K smpl:154K ep:1K epch:12.24 loss:0.122 grdn:1.661 lr:5.5e-05 data_s:0.003 prep_s:0.007 updt_s:0.609 step_s:0.621 smp/s:26 mem_gb:5.96 losses_after_forward:0.191 losses_after_in_ep_bound:0.097 losses_after_rm_padding:0.097
+Training:  49%|███████████████▋                | 9800/20000 [1:41:30<1:45:34,  1.61step/s]INFO 2026-11-25 12:16:35 ot_train.py:894 step:10K smpl:157K ep:1K epch:12.49 loss:0.123 grdn:1.633 lr:5.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.196 losses_after_in_ep_bound:0.098 losses_after_rm_padding:0.098
+Training:  50%|███████████████▌               | 10000/20000 [1:43:34<1:43:17,  1.61step/s]INFO 2026-11-25 12:18:39 ot_train.py:894 step:10K smpl:160K ep:1K epch:12.75 loss:0.120 grdn:1.641 lr:5.2e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.205 losses_after_in_ep_bound:0.094 losses_after_rm_padding:0.094
+INFO 2026-11-25 12:18:39 ot_train.py:936 Checkpoint policy after step 10000
+INFO 2026-11-25 12:18:41 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_base_v1/checkpoints/010000/pretrained_model!
+Training:  51%|███████████████▊               | 10200/20000 [1:45:40<1:40:40,  1.62step/s]INFO 2026-11-25 12:20:46 ot_train.py:894 step:10K smpl:163K ep:1K epch:13.00 loss:0.116 grdn:1.575 lr:5.0e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.182 losses_after_in_ep_bound:0.094 losses_after_rm_padding:0.094
+Training:  52%|████████████████               | 10400/20000 [1:47:44<1:39:27,  1.61step/s]INFO 2026-11-25 12:22:50 ot_train.py:894 step:10K smpl:166K ep:1K epch:13.26 loss:0.113 grdn:1.587 lr:4.9e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.190 losses_after_in_ep_bound:0.090 losses_after_rm_padding:0.090
+Training:  53%|████████████████▍              | 10600/20000 [1:49:48<1:37:07,  1.61step/s]INFO 2026-11-25 12:24:54 ot_train.py:894 step:11K smpl:170K ep:1K epch:13.51 loss:0.111 grdn:1.596 lr:4.7e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.186 losses_after_in_ep_bound:0.089 losses_after_rm_padding:0.089
+Training:  54%|████████████████▋              | 10800/20000 [1:51:52<1:34:59,  1.61step/s]INFO 2026-11-25 12:26:58 ot_train.py:894 step:11K smpl:173K ep:1K epch:13.77 loss:0.111 grdn:1.560 lr:4.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.184 losses_after_in_ep_bound:0.087 losses_after_rm_padding:0.087
+Training:  55%|█████████████████              | 11000/20000 [1:53:56<1:33:30,  1.60step/s]INFO 2026-11-25 12:29:02 ot_train.py:894 step:11K smpl:176K ep:1K epch:14.02 loss:0.109 grdn:1.532 lr:4.4e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.189 losses_after_in_ep_bound:0.086 losses_after_rm_padding:0.086
+Training:  56%|█████████████████▎             | 11200/20000 [1:56:00<1:30:53,  1.61step/s]INFO 2026-11-25 12:31:06 ot_train.py:894 step:11K smpl:179K ep:1K epch:14.28 loss:0.106 grdn:1.476 lr:4.3e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.180 losses_after_in_ep_bound:0.085 losses_after_rm_padding:0.085
+Training:  57%|█████████████████▋             | 11400/20000 [1:58:04<1:28:51,  1.61step/s]INFO 2026-11-25 12:33:10 ot_train.py:894 step:11K smpl:182K ep:2K epch:14.53 loss:0.105 grdn:1.497 lr:4.1e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.182 losses_after_in_ep_bound:0.083 losses_after_rm_padding:0.083
+Training:  58%|█████████████████▉             | 11600/20000 [2:00:08<1:26:46,  1.61step/s]INFO 2026-11-25 12:35:13 ot_train.py:894 step:12K smpl:186K ep:2K epch:14.79 loss:0.103 grdn:1.512 lr:4.0e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.185 losses_after_in_ep_bound:0.081 losses_after_rm_padding:0.081
+Training:  59%|██████████████████▎            | 11800/20000 [2:02:12<1:24:38,  1.61step/s]INFO 2026-11-25 12:37:17 ot_train.py:894 step:12K smpl:189K ep:2K epch:15.04 loss:0.101 grdn:1.446 lr:3.8e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.179 losses_after_in_ep_bound:0.080 losses_after_rm_padding:0.080
+Training:  60%|██████████████████▌            | 12000/20000 [2:04:16<1:22:20,  1.62step/s]INFO 2026-11-25 12:39:21 ot_train.py:894 step:12K smpl:192K ep:2K epch:15.30 loss:0.098 grdn:1.400 lr:3.7e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.176 losses_after_in_ep_bound:0.079 losses_after_rm_padding:0.079
+Training:  61%|██████████████████▉            | 12200/20000 [2:06:20<1:20:50,  1.61step/s]INFO 2026-11-25 12:41:25 ot_train.py:894 step:12K smpl:195K ep:2K epch:15.55 loss:0.096 grdn:1.406 lr:3.5e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.177 losses_after_in_ep_bound:0.077 losses_after_rm_padding:0.077
+Training:  62%|███████████████████▏           | 12400/20000 [2:08:24<1:18:48,  1.61step/s]INFO 2026-11-25 12:43:30 ot_train.py:894 step:12K smpl:198K ep:2K epch:15.81 loss:0.098 grdn:1.431 lr:3.4e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.621 smp/s:26 mem_gb:5.97 losses_after_forward:0.188 losses_after_in_ep_bound:0.076 losses_after_rm_padding:0.076
+Training:  63%|███████████████████▌           | 12600/20000 [2:10:28<1:16:27,  1.61step/s]INFO 2026-11-25 12:45:34 ot_train.py:894 step:13K smpl:202K ep:2K epch:16.06 loss:0.094 grdn:1.375 lr:3.3e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.169 losses_after_in_ep_bound:0.075 losses_after_rm_padding:0.075
+Training:  64%|███████████████████▊           | 12800/20000 [2:12:32<1:14:35,  1.61step/s]INFO 2026-11-25 12:47:37 ot_train.py:894 step:13K smpl:205K ep:2K epch:16.32 loss:0.094 grdn:1.378 lr:3.1e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.176 losses_after_in_ep_bound:0.074 losses_after_rm_padding:0.074
+Training:  65%|████████████████████▏          | 13000/20000 [2:14:35<1:12:14,  1.61step/s]INFO 2026-11-25 12:49:41 ot_train.py:894 step:13K smpl:208K ep:2K epch:16.57 loss:0.091 grdn:1.417 lr:3.0e-05 data_s:0.002 prep_s:0.006 updt_s:0.609 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.172 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  66%|████████████████████▍          | 13200/20000 [2:16:39<1:10:14,  1.61step/s]INFO 2026-11-25 12:51:45 ot_train.py:894 step:13K smpl:211K ep:2K epch:16.83 loss:0.091 grdn:1.316 lr:2.8e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.173 losses_after_in_ep_bound:0.073 losses_after_rm_padding:0.073
+Training:  67%|████████████████████▊          | 13400/20000 [2:18:43<1:08:15,  1.61step/s]INFO 2026-11-25 12:53:49 ot_train.py:894 step:13K smpl:214K ep:2K epch:17.08 loss:0.091 grdn:1.314 lr:2.7e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.158 losses_after_in_ep_bound:0.072 losses_after_rm_padding:0.072
+Training:  68%|█████████████████████          | 13600/20000 [2:20:47<1:05:43,  1.62step/s]INFO 2026-11-25 12:55:53 ot_train.py:894 step:14K smpl:218K ep:2K epch:17.34 loss:0.089 grdn:1.387 lr:2.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.170 losses_after_in_ep_bound:0.071 losses_after_rm_padding:0.071
+Training:  69%|█████████████████████▍         | 13800/20000 [2:22:51<1:04:10,  1.61step/s]INFO 2026-11-25 12:57:57 ot_train.py:894 step:14K smpl:221K ep:2K epch:17.59 loss:0.090 grdn:1.313 lr:2.4e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.171 losses_after_in_ep_bound:0.071 losses_after_rm_padding:0.071
+Training:  70%|█████████████████████▋         | 14000/20000 [2:24:55<1:02:08,  1.61step/s]INFO 2026-11-25 13:00:01 ot_train.py:894 step:14K smpl:224K ep:2K epch:17.85 loss:0.087 grdn:1.323 lr:2.3e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.167 losses_after_in_ep_bound:0.069 losses_after_rm_padding:0.069
+Training:  71%|███████████████████████▍         | 14200/20000 [2:26:59<59:52,  1.61step/s]INFO 2026-11-25 13:02:05 ot_train.py:894 step:14K smpl:227K ep:2K epch:18.10 loss:0.087 grdn:1.282 lr:2.2e-05 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.163 losses_after_in_ep_bound:0.069 losses_after_rm_padding:0.069
+Training:  72%|███████████████████████▊         | 14400/20000 [2:29:03<57:53,  1.61step/s]INFO 2026-11-25 13:04:09 ot_train.py:894 step:14K smpl:230K ep:2K epch:18.36 loss:0.085 grdn:1.302 lr:2.1e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.174 losses_after_in_ep_bound:0.067 losses_after_rm_padding:0.067
+Training:  73%|████████████████████████         | 14600/20000 [2:31:07<55:49,  1.61step/s]INFO 2026-11-25 13:06:13 ot_train.py:894 step:15K smpl:234K ep:2K epch:18.61 loss:0.085 grdn:1.290 lr:2.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.171 losses_after_in_ep_bound:0.068 losses_after_rm_padding:0.068
+Training:  74%|████████████████████████▍        | 14800/20000 [2:33:11<53:42,  1.61step/s]INFO 2026-11-25 13:08:16 ot_train.py:894 step:15K smpl:237K ep:2K epch:18.87 loss:0.083 grdn:1.255 lr:1.8e-05 data_s:0.001 prep_s:0.006 updt_s:0.609 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.156 losses_after_in_ep_bound:0.066 losses_after_rm_padding:0.066
+Training:  75%|████████████████████████▊        | 15000/20000 [2:35:14<51:34,  1.62step/s]INFO 2026-11-25 13:10:20 ot_train.py:894 step:15K smpl:240K ep:2K epch:19.12 loss:0.083 grdn:1.225 lr:1.7e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.618 smp/s:26 mem_gb:5.96 losses_after_forward:0.166 losses_after_in_ep_bound:0.066 losses_after_rm_padding:0.066
+INFO 2026-11-25 13:10:20 ot_train.py:936 Checkpoint policy after step 15000
+INFO 2026-11-25 13:10:22 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_base_v1/checkpoints/015000/pretrained_model!
+Training:  76%|█████████████████████████        | 15200/20000 [2:37:21<49:41,  1.61step/s]INFO 2026-11-25 13:12:27 ot_train.py:894 step:15K smpl:243K ep:2K epch:19.38 loss:0.080 grdn:1.271 lr:1.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.163 losses_after_in_ep_bound:0.064 losses_after_rm_padding:0.064
+Training:  77%|█████████████████████████▍       | 15400/20000 [2:39:25<47:23,  1.62step/s]INFO 2026-11-25 13:14:31 ot_train.py:894 step:15K smpl:246K ep:2K epch:19.63 loss:0.082 grdn:1.227 lr:1.5e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.161 losses_after_in_ep_bound:0.066 losses_after_rm_padding:0.066
+Training:  78%|█████████████████████████▋       | 15600/20000 [2:41:29<45:36,  1.61step/s]INFO 2026-11-25 13:16:35 ot_train.py:894 step:16K smpl:250K ep:2K epch:19.89 loss:0.082 grdn:1.246 lr:1.4e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.171 losses_after_in_ep_bound:0.065 losses_after_rm_padding:0.065
+Training:  79%|██████████████████████████       | 15800/20000 [2:43:33<43:23,  1.61step/s]INFO 2026-11-25 13:18:39 ot_train.py:894 step:16K smpl:253K ep:2K epch:20.14 loss:0.078 grdn:1.208 lr:1.3e-05 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.161 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  80%|██████████████████████████▍      | 16000/20000 [2:45:37<41:28,  1.61step/s]INFO 2026-11-25 13:20:43 ot_train.py:894 step:16K smpl:256K ep:2K epch:20.40 loss:0.079 grdn:1.220 lr:1.2e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.171 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  81%|██████████████████████████▋      | 16200/20000 [2:47:41<39:16,  1.61step/s]INFO 2026-11-25 13:22:47 ot_train.py:894 step:16K smpl:259K ep:2K epch:20.65 loss:0.079 grdn:1.203 lr:1.1e-05 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.160 losses_after_in_ep_bound:0.063 losses_after_rm_padding:0.063
+Training:  82%|███████████████████████████      | 16400/20000 [2:49:45<37:12,  1.61step/s]INFO 2026-11-25 13:24:51 ot_train.py:894 step:16K smpl:262K ep:2K epch:20.91 loss:0.078 grdn:1.196 lr:1.1e-05 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.160 losses_after_in_ep_bound:0.061 losses_after_rm_padding:0.061
+Training:  83%|███████████████████████████▍     | 16600/20000 [2:51:49<35:01,  1.62step/s]INFO 2026-11-25 13:26:55 ot_train.py:894 step:17K smpl:266K ep:2K epch:21.16 loss:0.080 grdn:1.224 lr:9.7e-06 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.160 losses_after_in_ep_bound:0.064 losses_after_rm_padding:0.064
+Training:  84%|███████████████████████████▋     | 16800/20000 [2:53:53<33:08,  1.61step/s]INFO 2026-11-25 13:28:59 ot_train.py:894 step:17K smpl:269K ep:2K epch:21.42 loss:0.078 grdn:1.195 lr:8.9e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.164 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  85%|████████████████████████████     | 17000/20000 [2:55:56<30:53,  1.62step/s]INFO 2026-11-25 13:31:02 ot_train.py:894 step:17K smpl:272K ep:2K epch:21.67 loss:0.078 grdn:1.219 lr:8.2e-06 data_s:0.001 prep_s:0.005 updt_s:0.610 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.155 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  86%|████████████████████████████▍    | 17200/20000 [2:58:00<29:00,  1.61step/s]INFO 2026-11-25 13:33:06 ot_train.py:894 step:17K smpl:275K ep:2K epch:21.93 loss:0.076 grdn:1.168 lr:7.5e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.171 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+Training:  87%|████████████████████████████▋    | 17400/20000 [3:00:04<26:50,  1.61step/s]INFO 2026-11-25 13:35:10 ot_train.py:894 step:17K smpl:278K ep:2K epch:22.18 loss:0.076 grdn:1.168 lr:6.8e-06 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.620 smp/s:26 mem_gb:5.96 losses_after_forward:0.162 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+Training:  88%|█████████████████████████████    | 17600/20000 [3:02:08<24:41,  1.62step/s]INFO 2026-11-25 13:37:14 ot_train.py:894 step:18K smpl:282K ep:2K epch:22.44 loss:0.075 grdn:1.169 lr:6.2e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.166 losses_after_in_ep_bound:0.059 losses_after_rm_padding:0.059
+Training:  89%|█████████████████████████████▎   | 17800/20000 [3:04:12<22:45,  1.61step/s]INFO 2026-11-25 13:39:18 ot_train.py:894 step:18K smpl:285K ep:2K epch:22.69 loss:0.080 grdn:1.161 lr:5.6e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.153 losses_after_in_ep_bound:0.064 losses_after_rm_padding:0.064
+Training:  90%|█████████████████████████████▋   | 18000/20000 [3:06:16<20:34,  1.62step/s]INFO 2026-11-25 13:41:22 ot_train.py:894 step:18K smpl:288K ep:2K epch:22.95 loss:0.076 grdn:1.160 lr:5.1e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.165 losses_after_in_ep_bound:0.061 losses_after_rm_padding:0.061
+Training:  91%|██████████████████████████████   | 18200/20000 [3:08:20<18:33,  1.62step/s]INFO 2026-11-25 13:43:26 ot_train.py:894 step:18K smpl:291K ep:2K epch:23.20 loss:0.077 grdn:1.158 lr:4.7e-06 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.169 losses_after_in_ep_bound:0.061 losses_after_rm_padding:0.061
+Training:  92%|██████████████████████████████▎  | 18400/20000 [3:10:24<16:28,  1.62step/s]INFO 2026-11-25 13:45:29 ot_train.py:894 step:18K smpl:294K ep:2K epch:23.46 loss:0.075 grdn:1.131 lr:4.2e-06 data_s:0.001 prep_s:0.005 updt_s:0.609 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.161 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+Training:  93%|██████████████████████████████▋  | 18600/20000 [3:12:27<14:30,  1.61step/s]INFO 2026-11-25 13:47:33 ot_train.py:894 step:19K smpl:298K ep:2K epch:23.71 loss:0.078 grdn:1.160 lr:3.8e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.165 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  94%|███████████████████████████████  | 18800/20000 [3:14:31<12:19,  1.62step/s]INFO 2026-11-25 13:49:37 ot_train.py:894 step:19K smpl:301K ep:3K epch:23.97 loss:0.078 grdn:1.161 lr:3.5e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.165 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  95%|███████████████████████████████▎ | 19000/20000 [3:16:35<10:19,  1.61step/s]INFO 2026-11-25 13:51:41 ot_train.py:894 step:19K smpl:304K ep:3K epch:24.22 loss:0.076 grdn:1.192 lr:3.2e-06 data_s:0.003 prep_s:0.006 updt_s:0.609 step_s:0.619 smp/s:26 mem_gb:5.96 losses_after_forward:0.164 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+Training:  96%|███████████████████████████████▋ | 19200/20000 [3:18:39<08:16,  1.61step/s]INFO 2026-11-25 13:53:45 ot_train.py:894 step:19K smpl:307K ep:3K epch:24.48 loss:0.075 grdn:1.145 lr:3.0e-06 data_s:0.002 prep_s:0.006 updt_s:0.611 step_s:0.620 smp/s:26 mem_gb:5.97 losses_after_forward:0.154 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+Training:  97%|████████████████████████████████ | 19400/20000 [3:20:43<06:10,  1.62step/s]INFO 2026-11-25 13:55:49 ot_train.py:894 step:19K smpl:310K ep:3K epch:24.73 loss:0.076 grdn:1.157 lr:2.8e-06 data_s:0.002 prep_s:0.006 updt_s:0.609 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.166 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+Training:  98%|████████████████████████████████▎| 19600/20000 [3:22:47<04:06,  1.62step/s]INFO 2026-11-25 13:57:52 ot_train.py:894 step:20K smpl:314K ep:3K epch:24.99 loss:0.078 grdn:1.166 lr:2.7e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.619 smp/s:26 mem_gb:5.97 losses_after_forward:0.158 losses_after_in_ep_bound:0.062 losses_after_rm_padding:0.062
+Training:  99%|████████████████████████████████▋| 19800/20000 [3:24:50<02:03,  1.62step/s]INFO 2026-11-25 13:59:56 ot_train.py:894 step:20K smpl:317K ep:3K epch:25.24 loss:0.075 grdn:1.130 lr:2.6e-06 data_s:0.003 prep_s:0.006 updt_s:0.608 step_s:0.618 smp/s:26 mem_gb:5.96 losses_after_forward:0.156 losses_after_in_ep_bound:0.059 losses_after_rm_padding:0.059
+Training: 100%|█████████████████████████████████| 20000/20000 [3:26:54<00:00,  1.61step/s]INFO 2026-11-25 14:02:00 ot_train.py:894 step:20K smpl:320K ep:3K epch:25.50 loss:0.075 grdn:1.161 lr:2.5e-06 data_s:0.002 prep_s:0.006 updt_s:0.610 step_s:0.618 smp/s:26 mem_gb:5.97 losses_after_forward:0.166 losses_after_in_ep_bound:0.060 losses_after_rm_padding:0.060
+INFO 2026-11-25 14:02:00 ot_train.py:936 Checkpoint policy after step 20000
+INFO 2026-11-25 14:02:02 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_base_v1/checkpoints/020000/pretrained_model!
+Training: 100%|█████████████████████████████████| 20000/20000 [3:26:57<00:00,  1.61step/s]
+INFO 2026-11-25 14:02:02 t_train.py:1026 End of training
+
+
+
+C:
+root@ec21803a4575:/data/projects/cad-prior-vla# CAD_COND_JSON=/data/projects/cad-prior-vla/configs/cad_cond.json \
+PYTHONPATH=/data/projects/cad-prior-vla/lerobot/src \
+lerobot-train \
+  --policy.path=lerobot/smolvla_base \
+  --policy.use_cad_control=true \
+  --policy.train_control_only=true \
+  --dataset.repo_id=local/reach_grid \
+  --dataset.root=/data/shared/models/huggingface/lerobot/local/reach_grid \
+  --trackio.enable=false --policy.push_to_hub=false \
+  --output_dir=/data/shared/models/ckpt/reach_ctrlonly_v1 \
+  --batch_size=16 --steps=20000 --save_freq=5000 \
+  --rename_map='{"observation.images.head":"observation.images.camera1","observation.images.wrist":"observation.images.camera2"}' \
+  --policy.empty_cameras=1
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO 2026-11-26 07:54:49 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 16,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'local/reach_grid',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': '/data/shared/models/huggingface/lerobot/local/reach_grid',
+             'storage_options': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 9,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'smolvla',
+ 'log_freq': 200,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0001,
+               'type': 'adamw',
+               'weight_decay': 1e-10},
+ 'output_dir': '/data/shared/models/ckpt/reach_ctrlonly_v1',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'cad_cond_dim': 2,
+            'cad_num_tokens': 1,
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cuda',
+            'dtype': None,
+            'empty_cameras': 1,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': True,
+            'input_features': {'observation.images.camera1': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera3': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [6],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': 'lerobot/smolvla_base',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'repo_id': None,
+            'resize_imgs_with_padding': [512, 512],
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_control_only': True,
+            'train_expert_only': True,
+            'train_state_proj': True,
+            'type': 'smolvla',
+            'use_amp': False,
+            'use_cache': True,
+            'use_cad_control': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.head': 'observation.images.camera1',
+                'observation.images.wrist': 'observation.images.camera2'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 5000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 0.0001,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 20000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-11-26 07:54:49 ot_train.py:572 Logs will be saved locally.
+INFO 2026-11-26 07:54:49 ot_train.py:589 Creating dataset
+INFO 2026-11-26 07:54:49 ot_train.py:628 Creating policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|████████████████████████████████| 489/489 [00:00<00:00, 1072.19it/s]
+Reducing the number of VLM layers to 16 ...
+WARNING 2026-11-26 07:54:54 ies/utils.py:95 Missing key(s) when loading model: {'model.vlm_with_expert.lm_expert.layers.1.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.13.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.15.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.13.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.1.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.7.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.3.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.3.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.15.self_attn.control_k_proj.weight', 'model.cad_proj.weight', 'model.vlm_with_expert.lm_expert.layers.9.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.9.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.7.self_attn.control_k_proj.weight', 'model.cad_proj.bias', 'model.vlm_with_expert.lm_expert.layers.5.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.5.self_attn.control_v_proj.weight', 'model.vlm_with_expert.lm_expert.layers.11.self_attn.control_k_proj.weight', 'model.vlm_with_expert.lm_expert.layers.11.self_attn.control_v_proj.weight'}
+INFO 2026-11-26 07:54:55 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-11-26 07:54:55 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
+INFO 2026-11-26 07:54:55 ot_train.py:784 Output dir: /data/shared/models/ckpt/reach_ctrlonly_v1
+INFO 2026-11-26 07:54:55 ot_train.py:791 cfg.steps=20000 (20K)
+INFO 2026-11-26 07:54:55 ot_train.py:792 dataset.num_frames=12551 (13K)
+INFO 2026-11-26 07:54:55 ot_train.py:793 dataset.num_episodes=105
+INFO 2026-11-26 07:54:55 ot_train.py:794 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-11-26 07:54:55 ot_train.py:799 num_learnable_params=4918080 (5M)
+INFO 2026-11-26 07:54:55 ot_train.py:800 num_total_params=454964256 (455M)
+Training:   0%|                                               | 0/20000 [00:00<?, ?step/s]INFO 2026-11-26 07:54:55 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 16
+Training:   1%|▎                                  | 200/20000 [02:06<3:15:39,  1.69step/s]INFO 2026-11-26 07:57:01 ot_train.py:894 step:200 smpl:3K ep:27 epch:0.25 loss:0.822 grdn:3.624 lr:1.5e-05 data_s:0.032 prep_s:0.005 updt_s:0.595 step_s:0.634 smp/s:25 mem_gb:4.89 losses_after_forward:0.776 losses_after_in_ep_bound:0.653 losses_after_rm_padding:0.653
+Training:   2%|▋                                  | 400/20000 [04:07<3:11:41,  1.70step/s]INFO 2026-11-26 07:59:02 ot_train.py:894 step:400 smpl:6K ep:54 epch:0.51 loss:0.582 grdn:2.475 lr:4.5e-05 data_s:0.002 prep_s:0.005 updt_s:0.593 step_s:0.602 smp/s:27 mem_gb:4.89 losses_after_forward:0.586 losses_after_in_ep_bound:0.463 losses_after_rm_padding:0.463
+Training:   3%|█                                  | 600/20000 [06:03<3:05:49,  1.74step/s]INFO 2026-11-26 08:00:58 ot_train.py:894 step:600 smpl:10K ep:80 epch:0.76 loss:0.579 grdn:2.556 lr:7.5e-05 data_s:0.002 prep_s:0.006 updt_s:0.570 step_s:0.579 smp/s:28 mem_gb:4.89 losses_after_forward:0.583 losses_after_in_ep_bound:0.458 losses_after_rm_padding:0.458
+Training:   4%|█▍                                 | 800/20000 [07:58<3:04:26,  1.74step/s]INFO 2026-11-26 08:02:53 ot_train.py:894 step:800 smpl:13K ep:107 epch:1.02 loss:0.574 grdn:2.561 lr:9.8e-05 data_s:0.003 prep_s:0.006 updt_s:0.566 step_s:0.577 smp/s:28 mem_gb:4.88 losses_after_forward:0.576 losses_after_in_ep_bound:0.456 losses_after_rm_padding:0.456
+Training:   5%|█▋                                | 1000/20000 [09:53<3:02:04,  1.74step/s]INFO 2026-11-26 08:04:48 ot_train.py:894 step:1K smpl:16K ep:134 epch:1.27 loss:0.574 grdn:2.493 lr:1.0e-04 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.576 losses_after_in_ep_bound:0.459 losses_after_rm_padding:0.459
+Training:   6%|██                                | 1200/20000 [11:48<3:00:10,  1.74step/s]INFO 2026-11-26 08:06:43 ot_train.py:894 step:1K smpl:19K ep:161 epch:1.53 loss:0.556 grdn:2.296 lr:9.9e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.558 losses_after_in_ep_bound:0.439 losses_after_rm_padding:0.439
+Training:   7%|██▍                               | 1400/20000 [13:43<2:57:32,  1.75step/s]INFO 2026-11-26 08:08:38 ot_train.py:894 step:1K smpl:22K ep:187 epch:1.78 loss:0.540 grdn:2.282 lr:9.9e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.573 smp/s:28 mem_gb:4.89 losses_after_forward:0.552 losses_after_in_ep_bound:0.429 losses_after_rm_padding:0.429
+Training:   8%|██▋                               | 1600/20000 [15:38<2:55:58,  1.74step/s]INFO 2026-11-26 08:10:33 ot_train.py:894 step:2K smpl:26K ep:214 epch:2.04 loss:0.545 grdn:2.277 lr:9.9e-05 data_s:0.003 prep_s:0.006 updt_s:0.564 step_s:0.576 smp/s:28 mem_gb:4.88 losses_after_forward:0.553 losses_after_in_ep_bound:0.434 losses_after_rm_padding:0.434
+Training:   9%|███                               | 1800/20000 [17:32<2:53:55,  1.74step/s]INFO 2026-11-26 08:12:28 ot_train.py:894 step:2K smpl:29K ep:241 epch:2.29 loss:0.542 grdn:2.137 lr:9.8e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.573 smp/s:28 mem_gb:4.89 losses_after_forward:0.548 losses_after_in_ep_bound:0.428 losses_after_rm_padding:0.428
+Training:  10%|███▍                              | 2000/20000 [19:27<2:53:05,  1.73step/s]INFO 2026-11-26 08:14:22 ot_train.py:894 step:2K smpl:32K ep:268 epch:2.55 loss:0.529 grdn:2.046 lr:9.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.537 losses_after_in_ep_bound:0.423 losses_after_rm_padding:0.423
+Training:  11%|███▋                              | 2200/20000 [21:22<2:49:52,  1.75step/s]INFO 2026-11-26 08:16:17 ot_train.py:894 step:2K smpl:35K ep:294 epch:2.80 loss:0.521 grdn:2.003 lr:9.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.532 losses_after_in_ep_bound:0.415 losses_after_rm_padding:0.415
+Training:  12%|████                              | 2400/20000 [23:17<2:49:08,  1.73step/s]INFO 2026-11-26 08:18:12 ot_train.py:894 step:2K smpl:38K ep:321 epch:3.06 loss:0.528 grdn:2.034 lr:9.7e-05 data_s:0.003 prep_s:0.007 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.536 losses_after_in_ep_bound:0.417 losses_after_rm_padding:0.417
+Training:  13%|████▍                             | 2600/20000 [25:12<2:46:44,  1.74step/s]INFO 2026-11-26 08:20:07 ot_train.py:894 step:3K smpl:42K ep:348 epch:3.31 loss:0.525 grdn:2.042 lr:9.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.538 losses_after_in_ep_bound:0.417 losses_after_rm_padding:0.417
+Training:  14%|████▊                             | 2800/20000 [27:07<2:44:49,  1.74step/s]INFO 2026-11-26 08:22:02 ot_train.py:894 step:3K smpl:45K ep:375 epch:3.57 loss:0.521 grdn:1.968 lr:9.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.533 losses_after_in_ep_bound:0.415 losses_after_rm_padding:0.415
+Training:  15%|█████                             | 3000/20000 [29:02<2:43:14,  1.74step/s]INFO 2026-11-26 08:23:57 ot_train.py:894 step:3K smpl:48K ep:402 epch:3.82 loss:0.532 grdn:1.994 lr:9.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.542 losses_after_in_ep_bound:0.422 losses_after_rm_padding:0.422
+Training:  16%|█████▍                            | 3200/20000 [30:57<2:41:53,  1.73step/s]INFO 2026-11-26 08:25:52 ot_train.py:894 step:3K smpl:51K ep:428 epch:4.08 loss:0.513 grdn:1.909 lr:9.4e-05 data_s:0.004 prep_s:0.007 updt_s:0.563 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.519 losses_after_in_ep_bound:0.408 losses_after_rm_padding:0.408
+Training:  17%|█████▊                            | 3400/20000 [32:52<2:38:30,  1.75step/s]INFO 2026-11-26 08:27:47 ot_train.py:894 step:3K smpl:54K ep:455 epch:4.33 loss:0.513 grdn:1.875 lr:9.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.523 losses_after_in_ep_bound:0.407 losses_after_rm_padding:0.407
+Training:  18%|██████                            | 3600/20000 [34:47<2:37:01,  1.74step/s]INFO 2026-11-26 08:29:42 ot_train.py:894 step:4K smpl:58K ep:482 epch:4.59 loss:0.515 grdn:1.894 lr:9.3e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.529 losses_after_in_ep_bound:0.404 losses_after_rm_padding:0.404
+Training:  19%|██████▍                           | 3800/20000 [36:42<2:35:37,  1.73step/s]INFO 2026-11-26 08:31:37 ot_train.py:894 step:4K smpl:61K ep:509 epch:4.84 loss:0.517 grdn:1.860 lr:9.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.527 losses_after_in_ep_bound:0.412 losses_after_rm_padding:0.412
+Training:  20%|██████▊                           | 4000/20000 [38:37<2:32:45,  1.75step/s]INFO 2026-11-26 08:33:32 ot_train.py:894 step:4K smpl:64K ep:535 epch:5.10 loss:0.515 grdn:1.838 lr:9.1e-05 data_s:0.003 prep_s:0.007 updt_s:0.563 step_s:0.574 smp/s:28 mem_gb:4.88 losses_after_forward:0.522 losses_after_in_ep_bound:0.413 losses_after_rm_padding:0.413
+Training:  21%|███████▏                          | 4200/20000 [40:32<2:31:49,  1.73step/s]INFO 2026-11-26 08:35:27 ot_train.py:894 step:4K smpl:67K ep:562 epch:5.35 loss:0.506 grdn:1.790 lr:9.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.517 losses_after_in_ep_bound:0.405 losses_after_rm_padding:0.405
+Training:  22%|███████▍                          | 4400/20000 [42:27<2:29:16,  1.74step/s]INFO 2026-11-26 08:37:22 ot_train.py:894 step:4K smpl:70K ep:589 epch:5.61 loss:0.508 grdn:1.818 lr:8.9e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.518 losses_after_in_ep_bound:0.401 losses_after_rm_padding:0.401
+Training:  23%|███████▊                          | 4600/20000 [44:22<2:28:10,  1.73step/s]INFO 2026-11-26 08:39:17 ot_train.py:894 step:5K smpl:74K ep:616 epch:5.86 loss:0.517 grdn:1.793 lr:8.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.531 losses_after_in_ep_bound:0.410 losses_after_rm_padding:0.410
+Training:  24%|████████▏                         | 4800/20000 [46:17<2:25:16,  1.74step/s]INFO 2026-11-26 08:41:12 ot_train.py:894 step:5K smpl:77K ep:642 epch:6.12 loss:0.502 grdn:1.709 lr:8.7e-05 data_s:0.004 prep_s:0.007 updt_s:0.563 step_s:0.574 smp/s:28 mem_gb:4.88 losses_after_forward:0.512 losses_after_in_ep_bound:0.398 losses_after_rm_padding:0.398
+Training:  25%|████████▌                         | 5000/20000 [48:12<2:23:09,  1.75step/s]INFO 2026-11-26 08:43:07 ot_train.py:894 step:5K smpl:80K ep:669 epch:6.37 loss:0.511 grdn:1.816 lr:8.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.524 losses_after_in_ep_bound:0.402 losses_after_rm_padding:0.402
+INFO 2026-11-26 08:43:07 ot_train.py:936 Checkpoint policy after step 5000
+INFO 2026-11-26 08:43:09 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_ctrlonly_v1/checkpoints/005000/pretrained_model!
+Training:  26%|████████▊                         | 5200/20000 [50:09<2:21:51,  1.74step/s]INFO 2026-11-26 08:45:04 ot_train.py:894 step:5K smpl:83K ep:696 epch:6.63 loss:0.503 grdn:1.744 lr:8.5e-05 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.515 losses_after_in_ep_bound:0.404 losses_after_rm_padding:0.404
+Training:  27%|█████████▏                        | 5400/20000 [52:04<2:19:48,  1.74step/s]INFO 2026-11-26 08:46:59 ot_train.py:894 step:5K smpl:86K ep:723 epch:6.88 loss:0.507 grdn:1.723 lr:8.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.516 losses_after_in_ep_bound:0.402 losses_after_rm_padding:0.402
+Training:  28%|█████████▌                        | 5600/20000 [53:59<2:17:25,  1.75step/s]INFO 2026-11-26 08:48:54 ot_train.py:894 step:6K smpl:90K ep:750 epch:7.14 loss:0.507 grdn:1.716 lr:8.3e-05 data_s:0.003 prep_s:0.006 updt_s:0.563 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.514 losses_after_in_ep_bound:0.402 losses_after_rm_padding:0.402
+Training:  29%|█████████▊                        | 5800/20000 [55:54<2:15:39,  1.74step/s]INFO 2026-11-26 08:50:49 ot_train.py:894 step:6K smpl:93K ep:776 epch:7.39 loss:0.492 grdn:1.664 lr:8.2e-05 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.506 losses_after_in_ep_bound:0.389 losses_after_rm_padding:0.389
+Training:  30%|██████████▏                       | 6000/20000 [57:49<2:14:15,  1.74step/s]INFO 2026-11-26 08:52:44 ot_train.py:894 step:6K smpl:96K ep:803 epch:7.65 loss:0.498 grdn:1.665 lr:8.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.510 losses_after_in_ep_bound:0.392 losses_after_rm_padding:0.392
+Training:  31%|██████████▌                       | 6200/20000 [59:43<2:11:55,  1.74step/s]INFO 2026-11-26 08:54:39 ot_train.py:894 step:6K smpl:99K ep:830 epch:7.90 loss:0.499 grdn:1.665 lr:7.9e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.520 losses_after_in_ep_bound:0.397 losses_after_rm_padding:0.397
+Training:  32%|██████████▏                     | 6400/20000 [1:01:38<2:10:08,  1.74step/s]INFO 2026-11-26 08:56:34 ot_train.py:894 step:6K smpl:102K ep:857 epch:8.16 loss:0.498 grdn:1.669 lr:7.8e-05 data_s:0.003 prep_s:0.006 updt_s:0.563 step_s:0.574 smp/s:28 mem_gb:4.88 losses_after_forward:0.508 losses_after_in_ep_bound:0.396 losses_after_rm_padding:0.396
+Training:  33%|██████████▌                     | 6600/20000 [1:03:33<2:08:22,  1.74step/s]INFO 2026-11-26 08:58:29 ot_train.py:894 step:7K smpl:106K ep:883 epch:8.41 loss:0.495 grdn:1.600 lr:7.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.510 losses_after_in_ep_bound:0.394 losses_after_rm_padding:0.394
+Training:  34%|██████████▉                     | 6800/20000 [1:05:28<2:06:26,  1.74step/s]INFO 2026-11-26 09:00:24 ot_train.py:894 step:7K smpl:109K ep:910 epch:8.67 loss:0.496 grdn:1.617 lr:7.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.515 losses_after_in_ep_bound:0.396 losses_after_rm_padding:0.396
+Training:  35%|███████████▏                    | 7000/20000 [1:07:23<2:04:41,  1.74step/s]INFO 2026-11-26 09:02:19 ot_train.py:894 step:7K smpl:112K ep:937 epch:8.92 loss:0.491 grdn:1.622 lr:7.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.496 losses_after_in_ep_bound:0.388 losses_after_rm_padding:0.388
+Training:  36%|███████████▌                    | 7200/20000 [1:09:18<2:02:21,  1.74step/s]INFO 2026-11-26 09:04:13 ot_train.py:894 step:7K smpl:115K ep:964 epch:9.18 loss:0.493 grdn:1.626 lr:7.3e-05 data_s:0.003 prep_s:0.006 updt_s:0.563 step_s:0.574 smp/s:28 mem_gb:4.88 losses_after_forward:0.505 losses_after_in_ep_bound:0.391 losses_after_rm_padding:0.391
+Training:  37%|███████████▊                    | 7400/20000 [1:11:13<2:00:28,  1.74step/s]INFO 2026-11-26 09:06:08 ot_train.py:894 step:7K smpl:118K ep:991 epch:9.43 loss:0.489 grdn:1.613 lr:7.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.495 losses_after_in_ep_bound:0.385 losses_after_rm_padding:0.385
+Training:  38%|████████████▏                   | 7600/20000 [1:13:08<1:58:37,  1.74step/s]INFO 2026-11-26 09:08:03 ot_train.py:894 step:8K smpl:122K ep:1K epch:9.69 loss:0.489 grdn:1.600 lr:7.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.509 losses_after_in_ep_bound:0.391 losses_after_rm_padding:0.391
+Training:  39%|████████████▍                   | 7800/20000 [1:15:03<1:57:00,  1.74step/s]INFO 2026-11-26 09:09:58 ot_train.py:894 step:8K smpl:125K ep:1K epch:9.94 loss:0.483 grdn:1.511 lr:6.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.495 losses_after_in_ep_bound:0.381 losses_after_rm_padding:0.381
+Training:  40%|████████████▊                   | 8000/20000 [1:16:58<1:55:22,  1.73step/s]INFO 2026-11-26 09:11:54 ot_train.py:894 step:8K smpl:128K ep:1K epch:10.20 loss:0.487 grdn:1.578 lr:6.7e-05 data_s:0.003 prep_s:0.007 updt_s:0.564 step_s:0.576 smp/s:28 mem_gb:4.88 losses_after_forward:0.501 losses_after_in_ep_bound:0.389 losses_after_rm_padding:0.389
+Training:  41%|█████████████                   | 8200/20000 [1:18:53<1:53:08,  1.74step/s]INFO 2026-11-26 09:13:48 ot_train.py:894 step:8K smpl:131K ep:1K epch:10.45 loss:0.492 grdn:1.536 lr:6.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.506 losses_after_in_ep_bound:0.387 losses_after_rm_padding:0.387
+Training:  42%|█████████████▍                  | 8400/20000 [1:20:48<1:51:20,  1.74step/s]INFO 2026-11-26 09:15:43 ot_train.py:894 step:8K smpl:134K ep:1K epch:10.71 loss:0.494 grdn:1.620 lr:6.4e-05 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.507 losses_after_in_ep_bound:0.391 losses_after_rm_padding:0.391
+Training:  43%|█████████████▊                  | 8600/20000 [1:22:43<1:48:40,  1.75step/s]INFO 2026-11-26 09:17:38 ot_train.py:894 step:9K smpl:138K ep:1K epch:10.96 loss:0.479 grdn:1.484 lr:6.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.493 losses_after_in_ep_bound:0.384 losses_after_rm_padding:0.384
+Training:  44%|██████████████                  | 8800/20000 [1:24:38<1:47:13,  1.74step/s]INFO 2026-11-26 09:19:33 ot_train.py:894 step:9K smpl:141K ep:1K epch:11.22 loss:0.473 grdn:1.550 lr:6.1e-05 data_s:0.003 prep_s:0.007 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.492 losses_after_in_ep_bound:0.374 losses_after_rm_padding:0.374
+Training:  45%|██████████████▍                 | 9000/20000 [1:26:33<1:44:54,  1.75step/s]INFO 2026-11-26 09:21:28 ot_train.py:894 step:9K smpl:144K ep:1K epch:11.47 loss:0.479 grdn:1.564 lr:6.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.488 losses_after_in_ep_bound:0.381 losses_after_rm_padding:0.381
+Training:  46%|██████████████▋                 | 9200/20000 [1:28:28<1:43:26,  1.74step/s]INFO 2026-11-26 09:23:23 ot_train.py:894 step:9K smpl:147K ep:1K epch:11.73 loss:0.471 grdn:1.463 lr:5.8e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.573 smp/s:28 mem_gb:4.89 losses_after_forward:0.486 losses_after_in_ep_bound:0.374 losses_after_rm_padding:0.374
+Training:  47%|███████████████                 | 9400/20000 [1:30:23<1:41:41,  1.74step/s]INFO 2026-11-26 09:25:18 ot_train.py:894 step:9K smpl:150K ep:1K epch:11.98 loss:0.481 grdn:1.552 lr:5.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.494 losses_after_in_ep_bound:0.382 losses_after_rm_padding:0.382
+Training:  48%|███████████████▎                | 9600/20000 [1:32:18<1:39:45,  1.74step/s]INFO 2026-11-26 09:27:13 ot_train.py:894 step:10K smpl:154K ep:1K epch:12.24 loss:0.475 grdn:1.510 lr:5.5e-05 data_s:0.003 prep_s:0.007 updt_s:0.564 step_s:0.576 smp/s:28 mem_gb:4.88 losses_after_forward:0.492 losses_after_in_ep_bound:0.377 losses_after_rm_padding:0.377
+Training:  49%|███████████████▋                | 9800/20000 [1:34:13<1:37:43,  1.74step/s]INFO 2026-11-26 09:29:08 ot_train.py:894 step:10K smpl:157K ep:1K epch:12.49 loss:0.478 grdn:1.533 lr:5.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.495 losses_after_in_ep_bound:0.381 losses_after_rm_padding:0.381
+Training:  50%|███████████████▌               | 10000/20000 [1:36:08<1:35:55,  1.74step/s]INFO 2026-11-26 09:31:03 ot_train.py:894 step:10K smpl:160K ep:1K epch:12.75 loss:0.480 grdn:1.494 lr:5.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.499 losses_after_in_ep_bound:0.376 losses_after_rm_padding:0.376
+INFO 2026-11-26 09:31:03 ot_train.py:936 Checkpoint policy after step 10000
+INFO 2026-11-26 09:31:05 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_ctrlonly_v1/checkpoints/010000/pretrained_model!
+Training:  51%|███████████████▊               | 10200/20000 [1:38:05<1:33:45,  1.74step/s]INFO 2026-11-26 09:33:00 ot_train.py:894 step:10K smpl:163K ep:1K epch:13.00 loss:0.475 grdn:1.544 lr:5.0e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.488 losses_after_in_ep_bound:0.381 losses_after_rm_padding:0.381
+Training:  52%|████████████████               | 10400/20000 [1:40:00<1:31:51,  1.74step/s]INFO 2026-11-26 09:34:55 ot_train.py:894 step:10K smpl:166K ep:1K epch:13.26 loss:0.474 grdn:1.508 lr:4.9e-05 data_s:0.003 prep_s:0.007 updt_s:0.564 step_s:0.576 smp/s:28 mem_gb:4.88 losses_after_forward:0.488 losses_after_in_ep_bound:0.378 losses_after_rm_padding:0.378
+Training:  53%|████████████████▍              | 10600/20000 [1:41:55<1:30:33,  1.73step/s]INFO 2026-11-26 09:36:51 ot_train.py:894 step:11K smpl:170K ep:1K epch:13.51 loss:0.464 grdn:1.458 lr:4.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.576 smp/s:28 mem_gb:4.89 losses_after_forward:0.478 losses_after_in_ep_bound:0.370 losses_after_rm_padding:0.370
+Training:  54%|████████████████▋              | 10800/20000 [1:43:50<1:28:14,  1.74step/s]INFO 2026-11-26 09:38:46 ot_train.py:894 step:11K smpl:173K ep:1K epch:13.77 loss:0.470 grdn:1.492 lr:4.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.487 losses_after_in_ep_bound:0.370 losses_after_rm_padding:0.370
+Training:  55%|█████████████████              | 11000/20000 [1:45:45<1:26:22,  1.74step/s]INFO 2026-11-26 09:40:41 ot_train.py:894 step:11K smpl:176K ep:1K epch:14.02 loss:0.477 grdn:1.516 lr:4.4e-05 data_s:0.004 prep_s:0.007 updt_s:0.563 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.493 losses_after_in_ep_bound:0.379 losses_after_rm_padding:0.379
+Training:  56%|█████████████████▎             | 11200/20000 [1:47:40<1:24:25,  1.74step/s]INFO 2026-11-26 09:42:35 ot_train.py:894 step:11K smpl:179K ep:1K epch:14.28 loss:0.470 grdn:1.517 lr:4.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.482 losses_after_in_ep_bound:0.375 losses_after_rm_padding:0.375
+Training:  57%|█████████████████▋             | 11400/20000 [1:49:35<1:22:06,  1.75step/s]INFO 2026-11-26 09:44:30 ot_train.py:894 step:11K smpl:182K ep:2K epch:14.53 loss:0.468 grdn:1.503 lr:4.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.485 losses_after_in_ep_bound:0.373 losses_after_rm_padding:0.373
+Training:  58%|█████████████████▉             | 11600/20000 [1:51:30<1:20:31,  1.74step/s]INFO 2026-11-26 09:46:25 ot_train.py:894 step:12K smpl:186K ep:2K epch:14.79 loss:0.469 grdn:1.481 lr:4.0e-05 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.483 losses_after_in_ep_bound:0.370 losses_after_rm_padding:0.370
+Training:  59%|██████████████████▎            | 11800/20000 [1:53:25<1:18:25,  1.74step/s]INFO 2026-11-26 09:48:20 ot_train.py:894 step:12K smpl:189K ep:2K epch:15.04 loss:0.462 grdn:1.493 lr:3.8e-05 data_s:0.003 prep_s:0.007 updt_s:0.563 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.479 losses_after_in_ep_bound:0.367 losses_after_rm_padding:0.367
+Training:  60%|██████████████████▌            | 12000/20000 [1:55:20<1:16:44,  1.74step/s]INFO 2026-11-26 09:50:15 ot_train.py:894 step:12K smpl:192K ep:2K epch:15.30 loss:0.462 grdn:1.455 lr:3.7e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.484 losses_after_in_ep_bound:0.370 losses_after_rm_padding:0.370
+Training:  61%|██████████████████▉            | 12200/20000 [1:57:15<1:14:34,  1.74step/s]INFO 2026-11-26 09:52:10 ot_train.py:894 step:12K smpl:195K ep:2K epch:15.55 loss:0.462 grdn:1.437 lr:3.5e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.475 losses_after_in_ep_bound:0.369 losses_after_rm_padding:0.369
+Training:  62%|███████████████████▏           | 12400/20000 [1:59:10<1:12:37,  1.74step/s]INFO 2026-11-26 09:54:05 ot_train.py:894 step:12K smpl:198K ep:2K epch:15.81 loss:0.462 grdn:1.453 lr:3.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.478 losses_after_in_ep_bound:0.360 losses_after_rm_padding:0.360
+Training:  63%|███████████████████▌           | 12600/20000 [2:01:05<1:10:58,  1.74step/s]INFO 2026-11-26 09:56:00 ot_train.py:894 step:13K smpl:202K ep:2K epch:16.06 loss:0.466 grdn:1.499 lr:3.3e-05 data_s:0.003 prep_s:0.006 updt_s:0.563 step_s:0.574 smp/s:28 mem_gb:4.88 losses_after_forward:0.478 losses_after_in_ep_bound:0.370 losses_after_rm_padding:0.370
+Training:  64%|███████████████████▊           | 12800/20000 [2:03:00<1:09:00,  1.74step/s]INFO 2026-11-26 09:57:55 ot_train.py:894 step:13K smpl:205K ep:2K epch:16.32 loss:0.464 grdn:1.443 lr:3.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.478 losses_after_in_ep_bound:0.362 losses_after_rm_padding:0.362
+Training:  65%|████████████████████▏          | 13000/20000 [2:04:55<1:07:05,  1.74step/s]INFO 2026-11-26 09:59:51 ot_train.py:894 step:13K smpl:208K ep:2K epch:16.57 loss:0.459 grdn:1.479 lr:3.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.475 losses_after_in_ep_bound:0.365 losses_after_rm_padding:0.365
+Training:  66%|████████████████████▍          | 13200/20000 [2:06:50<1:05:01,  1.74step/s]INFO 2026-11-26 10:01:46 ot_train.py:894 step:13K smpl:211K ep:2K epch:16.83 loss:0.450 grdn:1.409 lr:2.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.468 losses_after_in_ep_bound:0.361 losses_after_rm_padding:0.361
+Training:  67%|████████████████████▊          | 13400/20000 [2:08:45<1:03:24,  1.73step/s]INFO 2026-11-26 10:03:41 ot_train.py:894 step:13K smpl:214K ep:2K epch:17.08 loss:0.461 grdn:1.443 lr:2.7e-05 data_s:0.003 prep_s:0.006 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.474 losses_after_in_ep_bound:0.369 losses_after_rm_padding:0.369
+Training:  68%|█████████████████████          | 13600/20000 [2:10:40<1:01:25,  1.74step/s]INFO 2026-11-26 10:05:36 ot_train.py:894 step:14K smpl:218K ep:2K epch:17.34 loss:0.458 grdn:1.433 lr:2.6e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.472 losses_after_in_ep_bound:0.365 losses_after_rm_padding:0.365
+Training:  69%|██████████████████████▊          | 13800/20000 [2:12:35<59:31,  1.74step/s]INFO 2026-11-26 10:07:31 ot_train.py:894 step:14K smpl:221K ep:2K epch:17.59 loss:0.464 grdn:1.537 lr:2.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.479 losses_after_in_ep_bound:0.366 losses_after_rm_padding:0.366
+Training:  70%|███████████████████████          | 14000/20000 [2:14:30<57:28,  1.74step/s]INFO 2026-11-26 10:09:25 ot_train.py:894 step:14K smpl:224K ep:2K epch:17.85 loss:0.450 grdn:1.429 lr:2.3e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.464 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+Training:  71%|███████████████████████▍         | 14200/20000 [2:16:25<55:40,  1.74step/s]INFO 2026-11-26 10:11:20 ot_train.py:894 step:14K smpl:227K ep:2K epch:18.10 loss:0.459 grdn:1.532 lr:2.2e-05 data_s:0.003 prep_s:0.007 updt_s:0.563 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.476 losses_after_in_ep_bound:0.362 losses_after_rm_padding:0.362
+Training:  72%|███████████████████████▊         | 14400/20000 [2:18:20<53:38,  1.74step/s]INFO 2026-11-26 10:13:15 ot_train.py:894 step:14K smpl:230K ep:2K epch:18.36 loss:0.456 grdn:1.469 lr:2.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.482 losses_after_in_ep_bound:0.361 losses_after_rm_padding:0.361
+Training:  73%|████████████████████████         | 14600/20000 [2:20:15<51:48,  1.74step/s]INFO 2026-11-26 10:15:10 ot_train.py:894 step:15K smpl:234K ep:2K epch:18.61 loss:0.461 grdn:1.451 lr:2.0e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.474 losses_after_in_ep_bound:0.366 losses_after_rm_padding:0.366
+Training:  74%|████████████████████████▍        | 14800/20000 [2:22:10<49:53,  1.74step/s]INFO 2026-11-26 10:17:06 ot_train.py:894 step:15K smpl:237K ep:2K epch:18.87 loss:0.455 grdn:1.427 lr:1.8e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.469 losses_after_in_ep_bound:0.365 losses_after_rm_padding:0.365
+Training:  75%|████████████████████████▊        | 15000/20000 [2:24:05<47:57,  1.74step/s]INFO 2026-11-26 10:19:01 ot_train.py:894 step:15K smpl:240K ep:2K epch:19.12 loss:0.451 grdn:1.432 lr:1.7e-05 data_s:0.004 prep_s:0.007 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.467 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+INFO 2026-11-26 10:19:01 ot_train.py:936 Checkpoint policy after step 15000
+INFO 2026-11-26 10:19:03 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_ctrlonly_v1/checkpoints/015000/pretrained_model!
+Training:  76%|█████████████████████████        | 15200/20000 [2:26:02<45:47,  1.75step/s]INFO 2026-11-26 10:20:58 ot_train.py:894 step:15K smpl:243K ep:2K epch:19.38 loss:0.445 grdn:1.394 lr:1.6e-05 data_s:0.002 prep_s:0.006 updt_s:0.564 step_s:0.573 smp/s:28 mem_gb:4.89 losses_after_forward:0.464 losses_after_in_ep_bound:0.355 losses_after_rm_padding:0.355
+Training:  77%|█████████████████████████▍       | 15400/20000 [2:27:57<44:05,  1.74step/s]INFO 2026-11-26 10:22:52 ot_train.py:894 step:15K smpl:246K ep:2K epch:19.63 loss:0.452 grdn:1.408 lr:1.5e-05 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.464 losses_after_in_ep_bound:0.360 losses_after_rm_padding:0.360
+Training:  78%|█████████████████████████▋       | 15600/20000 [2:29:52<42:05,  1.74step/s]INFO 2026-11-26 10:24:48 ot_train.py:894 step:16K smpl:250K ep:2K epch:19.89 loss:0.449 grdn:1.464 lr:1.4e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.467 losses_after_in_ep_bound:0.355 losses_after_rm_padding:0.355
+Training:  79%|██████████████████████████       | 15800/20000 [2:31:47<40:05,  1.75step/s]INFO 2026-11-26 10:26:43 ot_train.py:894 step:16K smpl:253K ep:2K epch:20.14 loss:0.452 grdn:1.403 lr:1.3e-05 data_s:0.003 prep_s:0.007 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.468 losses_after_in_ep_bound:0.361 losses_after_rm_padding:0.361
+Training:  80%|██████████████████████████▍      | 16000/20000 [2:33:42<38:17,  1.74step/s]INFO 2026-11-26 10:28:38 ot_train.py:894 step:16K smpl:256K ep:2K epch:20.40 loss:0.447 grdn:1.405 lr:1.2e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.468 losses_after_in_ep_bound:0.354 losses_after_rm_padding:0.354
+Training:  81%|██████████████████████████▋      | 16200/20000 [2:35:38<36:19,  1.74step/s]INFO 2026-11-26 10:30:33 ot_train.py:894 step:16K smpl:259K ep:2K epch:20.65 loss:0.447 grdn:1.373 lr:1.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.467 losses_after_in_ep_bound:0.356 losses_after_rm_padding:0.356
+Training:  82%|███████████████████████████      | 16400/20000 [2:37:33<34:26,  1.74step/s]INFO 2026-11-26 10:32:28 ot_train.py:894 step:16K smpl:262K ep:2K epch:20.91 loss:0.454 grdn:1.448 lr:1.1e-05 data_s:0.002 prep_s:0.007 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.467 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+Training:  83%|███████████████████████████▍     | 16600/20000 [2:39:28<32:37,  1.74step/s]INFO 2026-11-26 10:34:23 ot_train.py:894 step:17K smpl:266K ep:2K epch:21.16 loss:0.456 grdn:1.395 lr:9.7e-06 data_s:0.004 prep_s:0.007 updt_s:0.563 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.465 losses_after_in_ep_bound:0.363 losses_after_rm_padding:0.363
+Training:  84%|███████████████████████████▋     | 16800/20000 [2:41:23<30:40,  1.74step/s]INFO 2026-11-26 10:36:18 ot_train.py:894 step:17K smpl:269K ep:2K epch:21.42 loss:0.451 grdn:1.438 lr:8.9e-06 data_s:0.002 prep_s:0.007 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.471 losses_after_in_ep_bound:0.357 losses_after_rm_padding:0.357
+Training:  85%|████████████████████████████     | 17000/20000 [2:43:18<28:58,  1.73step/s]INFO 2026-11-26 10:38:14 ot_train.py:894 step:17K smpl:272K ep:2K epch:21.67 loss:0.453 grdn:1.440 lr:8.2e-06 data_s:0.002 prep_s:0.007 updt_s:0.568 step_s:0.578 smp/s:28 mem_gb:4.89 losses_after_forward:0.466 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+Training:  86%|████████████████████████████▍    | 17200/20000 [2:45:14<26:52,  1.74step/s]INFO 2026-11-26 10:40:09 ot_train.py:894 step:17K smpl:275K ep:2K epch:21.93 loss:0.448 grdn:1.428 lr:7.5e-06 data_s:0.002 prep_s:0.006 updt_s:0.566 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.467 losses_after_in_ep_bound:0.356 losses_after_rm_padding:0.356
+Training:  87%|████████████████████████████▋    | 17400/20000 [2:47:09<24:50,  1.74step/s]INFO 2026-11-26 10:42:04 ot_train.py:894 step:17K smpl:278K ep:2K epch:22.18 loss:0.450 grdn:1.432 lr:6.8e-06 data_s:0.003 prep_s:0.006 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.462 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+Training:  88%|█████████████████████████████    | 17600/20000 [2:49:03<22:48,  1.75step/s]INFO 2026-11-26 10:43:59 ot_train.py:894 step:18K smpl:282K ep:2K epch:22.44 loss:0.449 grdn:1.429 lr:6.2e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.462 losses_after_in_ep_bound:0.355 losses_after_rm_padding:0.355
+Training:  89%|█████████████████████████████▎   | 17800/20000 [2:50:58<21:00,  1.74step/s]INFO 2026-11-26 10:45:53 ot_train.py:894 step:18K smpl:285K ep:2K epch:22.69 loss:0.441 grdn:1.368 lr:5.6e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.462 losses_after_in_ep_bound:0.354 losses_after_rm_padding:0.354
+Training:  90%|█████████████████████████████▋   | 18000/20000 [2:52:53<19:12,  1.74step/s]INFO 2026-11-26 10:47:48 ot_train.py:894 step:18K smpl:288K ep:2K epch:22.95 loss:0.450 grdn:1.411 lr:5.1e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.462 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+Training:  91%|██████████████████████████████   | 18200/20000 [2:54:48<17:16,  1.74step/s]INFO 2026-11-26 10:49:43 ot_train.py:894 step:18K smpl:291K ep:2K epch:23.20 loss:0.451 grdn:1.454 lr:4.7e-06 data_s:0.003 prep_s:0.006 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.469 losses_after_in_ep_bound:0.354 losses_after_rm_padding:0.354
+Training:  92%|██████████████████████████████▎  | 18400/20000 [2:56:43<15:20,  1.74step/s]INFO 2026-11-26 10:51:38 ot_train.py:894 step:18K smpl:294K ep:2K epch:23.46 loss:0.447 grdn:1.406 lr:4.2e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.460 losses_after_in_ep_bound:0.356 losses_after_rm_padding:0.356
+Training:  93%|██████████████████████████████▋  | 18600/20000 [2:58:38<13:22,  1.74step/s]INFO 2026-11-26 10:53:33 ot_train.py:894 step:19K smpl:298K ep:2K epch:23.71 loss:0.451 grdn:1.421 lr:3.8e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.473 losses_after_in_ep_bound:0.358 losses_after_rm_padding:0.358
+Training:  94%|███████████████████████████████  | 18800/20000 [3:00:33<11:28,  1.74step/s]INFO 2026-11-26 10:55:28 ot_train.py:894 step:19K smpl:301K ep:3K epch:23.97 loss:0.441 grdn:1.420 lr:3.5e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.462 losses_after_in_ep_bound:0.351 losses_after_rm_padding:0.351
+Training:  95%|███████████████████████████████▎ | 19000/20000 [3:02:28<09:33,  1.74step/s]INFO 2026-11-26 10:57:23 ot_train.py:894 step:19K smpl:304K ep:3K epch:24.22 loss:0.449 grdn:1.450 lr:3.2e-06 data_s:0.003 prep_s:0.006 updt_s:0.563 step_s:0.573 smp/s:28 mem_gb:4.88 losses_after_forward:0.468 losses_after_in_ep_bound:0.356 losses_after_rm_padding:0.356
+Training:  96%|███████████████████████████████▋ | 19200/20000 [3:04:23<07:40,  1.74step/s]INFO 2026-11-26 10:59:18 ot_train.py:894 step:19K smpl:307K ep:3K epch:24.48 loss:0.445 grdn:1.443 lr:3.0e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.461 losses_after_in_ep_bound:0.357 losses_after_rm_padding:0.357
+Training:  97%|████████████████████████████████ | 19400/20000 [3:06:18<05:44,  1.74step/s]INFO 2026-11-26 11:01:13 ot_train.py:894 step:19K smpl:310K ep:3K epch:24.73 loss:0.452 grdn:1.437 lr:2.8e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.465 losses_after_in_ep_bound:0.355 losses_after_rm_padding:0.355
+Training:  98%|████████████████████████████████▎| 19600/20000 [3:08:13<03:48,  1.75step/s]INFO 2026-11-26 11:03:08 ot_train.py:894 step:20K smpl:314K ep:3K epch:24.99 loss:0.453 grdn:1.414 lr:2.7e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.574 smp/s:28 mem_gb:4.89 losses_after_forward:0.466 losses_after_in_ep_bound:0.362 losses_after_rm_padding:0.362
+Training:  99%|████████████████████████████████▋| 19800/20000 [3:10:08<01:54,  1.74step/s]INFO 2026-11-26 11:05:03 ot_train.py:894 step:20K smpl:317K ep:3K epch:25.24 loss:0.448 grdn:1.397 lr:2.6e-06 data_s:0.003 prep_s:0.006 updt_s:0.564 step_s:0.575 smp/s:28 mem_gb:4.88 losses_after_forward:0.463 losses_after_in_ep_bound:0.356 losses_after_rm_padding:0.356
+Training: 100%|█████████████████████████████████| 20000/20000 [3:12:03<00:00,  1.74step/s]INFO 2026-11-26 11:06:58 ot_train.py:894 step:20K smpl:320K ep:3K epch:25.50 loss:0.448 grdn:1.427 lr:2.5e-06 data_s:0.002 prep_s:0.006 updt_s:0.565 step_s:0.575 smp/s:28 mem_gb:4.89 losses_after_forward:0.466 losses_after_in_ep_bound:0.356 losses_after_rm_padding:0.356
+INFO 2026-11-26 11:06:58 ot_train.py:936 Checkpoint policy after step 20000
+INFO 2026-11-26 11:07:00 n/_torch.py:299 Model weights successfully saved to /data/shared/models/ckpt/reach_ctrlonly_v1/checkpoints/020000/pretrained_model!
+Training: 100%|█████████████████████████████████| 20000/20000 [3:12:05<00:00,  1.74step/s]
+INFO 2026-11-26 11:07:00 t_train.py:1026 End of training
